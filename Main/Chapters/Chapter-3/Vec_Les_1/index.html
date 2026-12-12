@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Introduction to Vectors: Some Basic Ideas.</title>
+    <link rel="icon" href="/LibPhyMT_mu/Main/Navigation-bar/Tab_log.png" />
+
+    <!-- Core styles -->
+    <link rel="stylesheet" href="/LibPhyMT_mu/Main/Equation-style-sheet/Uni_CSS.css" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="/LibPhyMT_mu/Main/Equation-style-sheet/Equation_Style.css" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Computer+Modern:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Computer+Modern+Sans:wght@300;400;500;600;700&family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+
+    <!-- MathJax -->
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <!-- Prism (syntax highlighting) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+  </head>
+
+  <body>
+    <!-- Navigation Bar -->
+    <div id="navbar-container"></div>
+
+    <!-- Chapter Title -->
+    <div class="title-container">
+      <h1 id="title">
+        <span class="title-overlay" aria-hidden="true"></span>
+        <span class="Subject" data-mini="false">Lesson-1</span>
+        <span class="tc">
+          <span class="inner-box">Introduction to Vectors: Some Basic Ideas.</span>
+        </span>
+      </h1>
+    </div>
+
+    <!-- Publication Info -->
+    <div id="Publication_info">
+      <span class="pub-info">
+        <i class="fas fa-calendar-alt"></i> Published 10 Oct 2026
+      </span>
+      <span class="pub-info">
+        <i class="fas fa-clock"></i> Updated 10 Oct 2026
+      </span>
+      <span class="pub-info">
+        <i class="fas fa-feather-alt"></i> Lesson by
+        <a href="/LibPhyMT_mu/Main/About/index.html">Monjurul Hasan Nabil</a>
+      </span>
+    </div>
+
+    <!-- Quote Section -->
+    <div class="quote-container">
+      <blockquote>
+        "Now Quaternions, or the doctrine of Vectors, is a mathematical method, but it is a method of thinking..."
+        <br />
+        <span>- James Clerk Maxwell</span>
+      </blockquote>
+    </div>
+
+    <!-- Content Section -->
+    <div class="content">
+      <h1>Introduction</h1>
+      <p>
+        In this section, we want to introduce you to vectors without being too
+        rigorous; we will talk about what vectors are, some of their properties,
+        and how to visualize them. The material in this lesson is meant to be
+        taken as a general overview of ideas we will explore in the upcoming
+        lessons, rather than as a collection of strict mathematical definitions.
+        This lesson is intentionally somewhat informal, as its main goal is to build intuition and provide a general overview of the ideas rather than to develop every concept rigorously. The precise definitions and more detailed discussions of these concepts will be presented in the upcoming lessons.
+      </p>
+
+      <h2>What is a Scalar Quantity?</h2>
+      <p>
+        We are very familiar with scalar quantities. In physics, a scalar
+        quantity can be described by a numerical value, together with its unit
+        where applicable. There are several examples of scalar quantities, such
+        as temperature, density, pressure, and the number of objects. These
+        quantities do not require a direction as part of their description.
+        Well, life is not always that easy. As we study the physical world, we
+        encounter quantities that cannot be fully described by a single
+        numerical value. Therefore, we introduce another type of quantity and
+        call it a <em>vector quantity</em>.
+      </p>
+
+      <h2>What is a Vector Quantity?</h2>
+      <p>
+        In physics, a quantity whose description involves both magnitude and
+        direction is called a <em>vector quantity</em>, and the mathematical
+        object used to represent it is called a <em>vector</em>. Some
+        examples of vector quantities are velocity, force, momentum, and
+        displacement. To describe a displacement in a plane, for example, we
+        need to specify how far we move along each coordinate direction; in
+        three-dimensional space, we generally need three components.
+      </p>
+      <p>
+        This description gives us the geometric intuition behind vectors, but
+        linear algebra uses a more general definition: a vector is an element of
+        a <em>vector space</em>. Once a basis is chosen, the vector can
+        be represented by a collection of scalar components. In elementary
+        geometry, we can also visualize a vector as a directed line segment.
+        Not every object described by several numbers is automatically a vector
+        or a tensor; the mathematical structure and the way the object
+        transforms matter too. We will not need to discuss tensors in this
+        section.
+      </p>
+      <p>
+        You might wonder what a <em>vector space</em> is and what a
+        <em>basis</em> is, but we will not be discussing them in detail
+        just yet. For now, think of a vector space as a set of vectors in which
+        we can add vectors and multiply them by scalars while remaining in the
+        same space. In a finite-dimensional vector space, a basis is a set of
+        vectors that allows every vector in the space to be written uniquely as
+        a linear combination of the basis vectors:
+        \[
+        \vec{v} = c_1\vec{e}_1 + c_2\vec{e}_2 + \dots + c_n\vec{e}_n.
+        \]
+        Here, the sum is called a <em>linear combination</em>, which we
+        will discuss below, and each \(\vec{e}_i\) is called a
+        <em>basis vector</em>. The set
+        \(\{\vec{e}_1,\dots,\vec{e}_n\}\) is called a <em>basis</em>.
+      </p>
+      <p>
+        You may recognize this idea from your basic studies of vectors, where
+        you used \(\hat{\mathbf{i}}\), \(\hat{\mathbf{j}}\), and
+        \(\hat{\mathbf{k}}\). These are the standard unit basis vectors for
+        three-dimensional Cartesian coordinates.
+      </p>
+      <p>
+        For an introductory geometric picture, we often say that a vector has
+        both magnitude and direction. This is useful intuition, although it is
+        not the full abstract definition: an abstract vector does not need to
+        come with a naturally defined magnitude or direction. Even in geometry,
+        the <em>zero vector</em> has magnitude zero and no defined
+        direction. We will establish the existence and properties of the zero
+        vector in a later lesson.
+      </p>
+
+      <h2>Representation of Vectors</h2>
+      <p>
+        Once a basis has been chosen, we can represent a vector by listing its
+        components. For example, a <em>column vector</em> can be
+        written as
+        \[
+        V_C =
+        \begin{pmatrix}
+        x_1\\
+        x_2\\
+        x_3\\
+        \vdots\\
+        x_n
+        \end{pmatrix}
+        =
+        \begin{bmatrix}
+        x_1\\
+        x_2\\
+        x_3\\
+        \vdots\\
+        x_n
+        \end{bmatrix}.
+        \]
+        A <em>row vector</em> is commonly written as
+        \[
+        V_R = (x_1, x_2, \dots, x_n)
+        = [x_1, x_2, \dots, x_n].
+        \]
+        We can also use \(\langle x_1, x_2, \dots, x_n\rangle\) to represent
+        a vector or tuple, depending on the convention being used. These are
+        common ways of arranging components. An abstract vector is not
+        inherently a row or a column, although row and column vectors can
+        play different mathematical roles depending on the context.
+      </p>
+      <p>
+        In a coordinate system with unit basis vectors, a vector can also be
+        expressed as
+        \[
+        \vec{v} = a_1\hat{\mathbf{e}}_1 + a_2\hat{\mathbf{e}}_2 + \dots
+        + a_n\hat{\mathbf{e}}_n.
+        \]
+        This is called <em>unit-vector component notation</em>. Here,
+        \(\hat{\mathbf{e}}_i\) are the unit basis vectors, and \(a_i\) are
+        the components of the vector relative to this basis. In two- and
+        three-dimensional Cartesian coordinates, you will often see
+        \(\hat{\mathbf{i}}\), \(\hat{\mathbf{j}}\), and
+        \(\hat{\mathbf{k}}\) used for the standard unit basis vectors. Keep in
+        mind that basis vectors in general do not have to be unit vectors; this
+        notation is specifically using a unit basis.
+      </p>
+      <p>
+        Another convention is <em>bra–ket notation</em>, which is widely
+        used in <em>quantum mechanics</em>. In a finite-dimensional complex
+        inner-product space with a chosen orthonormal basis, a ket \(\ket{\psi}\) is
+        represented by a column vector, while the corresponding bra
+        \(\bra{\psi}\) is represented by its conjugate transpose. If
+        \[
+        \ket{\psi} =
+        \begin{pmatrix}
+        c_1\\
+        c_2\\
+        \vdots\\
+        c_n
+        \end{pmatrix},
+        \]
+        then
+        \[
+        \bra{\psi} = \ket{\psi}^{\dagger}
+        =
+        \begin{pmatrix}
+        c_1^* & c_2^* & \cdots & c_n^*
+        \end{pmatrix}.
+        \]
+        Here, \(c_i^*\) denotes the complex conjugate of \(c_i\), and the
+        symbol \(\dagger\) denotes the conjugate transpose. This matters because
+        quantum-mechanical state vectors can have complex components, so we
+        cannot simply take the transpose as we do for real components. For real
+        components, complex conjugation makes no difference.
+      </p>
+
+      <h3>Drawing Vectors</h3>
+      <p>
+        Let \(\mathcal{O}(0,0)\) be the origin in the plane. We can represent a
+        vector graphically by drawing an arrow from the origin to the point
+        given by its components. The arrow's horizontal and vertical changes
+        represent the first and second components, respectively.
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2.png"
+              alt="Manim illustration of a vector drawn from the origin"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Videos/Vec_1.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+      <p>
+        In Cartesian coordinates, the first component specifies the horizontal
+        displacement along the \(x\)-axis, while the second specifies the vertical displacement along
+        the \(y\)-axis. In three dimensions, the third component specifies the
+        displacement along the \(z\)-direction. A vector can be drawn from a
+        different starting point too; translating the arrow without changing
+        its length or direction represents the same free vector.
+      </p>
+
+      <h2>Vector Operations</h2>
+      <p>
+        Since vectors are used to represent many mathematical and physical
+        quantities, it is natural for us to want to perform operations on them.
+        We will look at vector addition and scalar multiplication; subtraction
+        follows from these because \(\vec{v}-\vec{w}=\vec{v}+(-1)\vec{w}\).
+        Other operations, such as the dot product and cross product, will be
+        discussed later.
+      </p>
+
+      <h3>Vector Addition</h3>
+      <p>
+        Given two \(n\)-dimensional vectors \(\vec{v}\) and \(\vec{w}\), we
+        add their corresponding components:
+        \[
+        \vec{v} + \vec{w}
+        =
+        \begin{pmatrix}
+        v_1\\
+        v_2\\
+        v_3\\
+        \vdots\\
+        v_n
+        \end{pmatrix}
+        +
+        \begin{pmatrix}
+        w_1\\
+        w_2\\
+        w_3\\
+        \vdots\\
+        w_n
+        \end{pmatrix}
+        =
+        \begin{pmatrix}
+        v_1+w_1\\
+        v_2+w_2\\
+        v_3+w_3\\
+        \vdots\\
+        v_n+w_n
+        \end{pmatrix}.
+        \]
+      </p>
+      <p>
+        For example, if \(\vec{v} = \begin{pmatrix}2 \\ 4\end{pmatrix}\) and
+        \(\vec{w} = \begin{pmatrix}3 \\ 2\end{pmatrix}\), then their sum is
+        \[
+        \vec{v} + \vec{w}
+        =
+        \begin{pmatrix}2\\4\end{pmatrix}
+        +
+        \begin{pmatrix}3\\2\end{pmatrix}
+        =
+        \begin{pmatrix}5\\6\end{pmatrix}.
+        \]
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2 _2.png"
+              alt="Manim illustration of vector addition"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2 _2.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Videos/Vec_1_add_1.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+      <p>
+        Geometrically, the sum \(\vec{v}+\vec{w}\) is represented by the
+        diagonal of the parallelogram formed by translating the two vectors so
+        that they share a common tail. The diagonal runs from that common tail
+        to the opposite vertex.
+      </p>
+
+      <h3>Scalar Multiplication</h3>
+      <p>
+        Another vector operation is <em>scalar multiplication</em>,
+        which scales a vector by a scalar. Let \(c\) be a scalar and
+        \(\vec{v}\) a vector. We write
+        \[ \vec{w} = c\,\vec{v}. \]
+        For the geometric interpretation, suppose \(c\in\mathbb{R}\). If
+        \(c \gt 0\) and \(\vec{v}\) is nonzero, the result points in the same
+        direction as \(\vec{v}\). If \(c \lt 0\) and \(\vec{v}\) is nonzero,
+        it points in the opposite direction. The magnitude of \(c\vec{v}\) is
+        \(|c|\) times the magnitude of \(\vec{v}\). If \(c=0\), the result is
+        the zero vector. (The zero vector has no defined direction.)
+      </p>
+      <p>
+        For example, if \(\vec{v} = \begin{pmatrix}2 \\ 4\end{pmatrix}\),
+        then
+        \[ c\vec{v} = \begin{pmatrix}2c \\ 4c\end{pmatrix}. \]
+        In particular,
+        \[
+        2\vec{v} = \begin{pmatrix}4 \\ 8\end{pmatrix},
+        \qquad
+        -1\vec{v} = \begin{pmatrix}-2 \\ -4\end{pmatrix},
+        \qquad
+        0\vec{v} = \begin{pmatrix}0 \\ 0\end{pmatrix}.
+        \]
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_sc_ManimCE_v0.19.2.png"
+              alt="Manim illustration of scalar multiplication"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_sc_ManimCE_v0.19.2.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Videos/Vec_1 sm.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+
+      <h3>Linear Combination</h3>
+      <p>
+        Given vectors \(\vec{v}_1,\vec{v}_2,\dots,\vec{v}_n\), a
+        <em>linear combination</em> of these vectors is an expression of
+        the form
+        \[
+        \vec{u} = c_1\vec{v}_1 + c_2\vec{v}_2 + \dots + c_n\vec{v}_n.
+        \]
+        Here, each coefficient \(c_i\) belongs to the field \(\mathbb{F}\)
+        over which the vector space is defined; in the usual cases, this field
+        is \(\mathbb{R}\) or \(\mathbb{C}\).
+      </p>
+      <p>
+        Let us look at an example. Take three vectors
+        \(\vec{v}_1 = \begin{pmatrix}2 \\ 4\end{pmatrix}\),
+        \(\vec{v}_2 = \begin{pmatrix}3 \\ 2\end{pmatrix}\), and
+        \(\vec{v}_3 = \begin{pmatrix}2 \\ 2\end{pmatrix}\), with coefficients
+        \(c_1=0.5\), \(c_2=2\), and \(c_3=1.5\). Their linear combination is
+        \[
+        \begin{aligned}
+        c_1\vec{v}_1+c_2\vec{v}_2+c_3\vec{v}_3
+        &= 0.5\begin{pmatrix}2 \\ 4\end{pmatrix}
+        +2\begin{pmatrix}3 \\ 2\end{pmatrix}
+        +1.5\begin{pmatrix}2 \\ 2\end{pmatrix}\\
+        &= \begin{pmatrix}1 \\ 2\end{pmatrix}
+        +\begin{pmatrix}6 \\ 4\end{pmatrix}
+        +\begin{pmatrix}3 \\ 3\end{pmatrix}
+        = \begin{pmatrix}10 \\ 9\end{pmatrix}.
+        \end{aligned}
+        \]
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2_lc.png"
+              alt="Manim illustration of a linear combination of vectors"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2_lc.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Videos/Vec_1_lc.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+      <p>
+        Above, we can see a linear combination of three vectors. There is
+        another important concept related to linear combinations:
+        <em>span</em>. The span of a list of vectors is the set of all
+        linear combinations of those vectors. We will discuss it in an upcoming
+        lesson.
+      </p>
+
+      <h3>Linear Independence</h3>
+      <p>
+        Given a list of vectors \(\vec{v}_1,\dots,\vec{v}_m\), we call the list
+        <em>linearly independent</em> if the only way to make its linear
+        combination equal to the zero vector,
+        \[
+        c_1\vec{v}_1+c_2\vec{v}_2+\dots+c_m\vec{v}_m=\vec{0},
+        \]
+        is to make every coefficient zero:
+        \[
+        c_1=c_2=\dots=c_m=0.
+        \]
+        If there is a choice of coefficients, not all zero, that makes the sum
+        equal to \(\vec{0}\), the list is called <em>linearly dependent</em>.
+      </p>
+      <p>
+        Equivalently, a list is linearly dependent if and only if at least one vector
+        in the list can be written as a linear combination of the others. To
+        prove one direction, suppose
+        \(c_1\vec{v}_1+\dots+c_m\vec{v}_m=\vec{0}\) and that
+        \(c_i\ne0\) for some index \(i\). Rearranging gives
+        \[
+        \vec{v}_i=-\frac{1}{c_i}
+        \left(c_1\vec{v}_1+\dots+c_{i-1}\vec{v}_{i-1}
+        +c_{i+1}\vec{v}_{i+1}+\dots+c_m\vec{v}_m\right),
+        \]
+        so \(\vec{v}_i\) is a linear combination of the other vectors.
+        Conversely, suppose \(\vec{v}_i\) can be written as a linear
+        combination of the other vectors, so that
+        \(\vec{v}_i=\sum_{j\ne i}a_j\vec{v}_j\). Moving all terms to
+        one side gives a nontrivial linear combination equal to \(\vec{0}\),
+        because the coefficient of \(\vec{v}_i\) is nonzero. Therefore,
+        the list is linearly dependent.
+      </p>
+      <p>
+        For example, the vectors \(\begin{pmatrix}1 \\ 2\end{pmatrix}\) and
+        \(\begin{pmatrix}2 \\ 4\end{pmatrix}\) are linearly dependent because
+        the second is twice the first. In contrast,
+        \(\begin{pmatrix}1 \\ 0\end{pmatrix}\) and
+        \(\begin{pmatrix}0 \\ 1\end{pmatrix}\) are linearly independent:
+        the only coefficients satisfying
+        \[
+        c_1\begin{pmatrix}1 \\ 0\end{pmatrix}
+        +c_2\begin{pmatrix}0 \\ 1\end{pmatrix}
+        =\begin{pmatrix}0 \\ 0\end{pmatrix}
+        \]
+        are \(c_1=c_2=0\).
+      </p>
+
+      <h2>Matrices</h2>
+      <p>
+        The component representations we have been using are arrays of numbers.
+        A <em>matrix</em> is a rectangular array of numbers arranged in
+        rows and columns. Since matrices will be useful in the following
+        lessons, let us briefly introduce them here. For example,
+        \[
+        A =
+        \begin{pmatrix}
+        a_{11} & a_{12} & \cdots & a_{1n} \\
+        a_{21} & a_{22} & \cdots & a_{2n} \\
+        \vdots & \vdots & \ddots & \vdots \\
+        a_{m1} & a_{m2} & \cdots & a_{mn}
+        \end{pmatrix}.
+        \]
+        Here, \(A\) is an \(m\times n\) matrix, meaning that it has \(m\) rows
+        and \(n\) columns. Each symbol \(a_{ij}\) denotes an entry of the matrix, where \(i\)
+        tells us which row the entry is in and \(j\) tells us which column it
+        is in. For example, \(a_{23}\) is the entry in the second row
+        and third column. We usually use capital letters such as \(A\), \(B\),
+        and \(C\) to represent matrices.
+      </p>
+      <p>
+        A column vector with \(n\) components can be represented by an
+        \(n\times1\) matrix, but a general matrix is not itself a vector in
+        every context. Matrices provide a convenient way to organize many
+        quantities at once; later, we will see that they can also represent
+        linear transformations, systems of equations, and other mathematical
+        objects. For now, this basic idea is enough for what we will do next.
+      </p>
+
+      <h3>Matrix Algebra</h3>
+      <h4>Matrix Addition</h4>
+      <p>
+        Two matrices can be added together only when they have the same
+        dimensions. To add them, we add their corresponding entries. For
+        example, if
+        \[
+        A =
+        \begin{pmatrix}
+        a_{11} & a_{12} \\
+        a_{21} & a_{22}
+        \end{pmatrix},
+        \qquad
+        B =
+        \begin{pmatrix}
+        b_{11} & b_{12} \\
+        b_{21} & b_{22}
+        \end{pmatrix},
+        \]
+        then
+        \[
+        A+B =
+        \begin{pmatrix}
+        a_{11}+b_{11} & a_{12}+b_{12} \\
+        a_{21}+b_{21} & a_{22}+b_{22}
+        \end{pmatrix}.
+        \]
+        So matrix addition is just the addition of corresponding entries.
+      </p>
+
+      <h4>Matrix Multiplication</h4>
+      <p>
+        Matrix multiplication differs from matrix addition. The two matrices
+        do not have to have the same dimensions. Instead, for a matrix \(A\) of
+        dimensions \(m\times n\) and a matrix \(B\) of dimensions \(n\times p\),
+        the product \(AB\) is defined and has dimensions \(m\times p\). The
+        number of columns in the first matrix must equal the number of rows in
+        the second. To find the entry in row \(i\) and column \(j\) of the product, multiply
+        the entries of row \(i\) of \(A\) by the corresponding entries of
+        column \(j\) of \(B\), then add those products:
+        \[
+        (AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}.
+        \]
+        For example, if
+        \[
+        A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+        \qquad
+        B=\begin{pmatrix}e&f\\g&h\end{pmatrix},
+        \]
+        then
+        \[
+        AB=
+        \begin{pmatrix}
+        ae+bg & af+bh \\
+        ce+dg & cf+dh
+        \end{pmatrix}.
+        \]
+        Unlike ordinary multiplication of numbers, matrix multiplication is
+        generally not commutative: even when both products are defined, we do
+        not generally have \(AB=BA\). This difference will become important
+        later when we use matrices to represent transformations and other
+        mathematical structures.
+      </p>
+      <p>
+        This should be enough to introduce some basic concepts. We will build
+        on these ideas in the following lessons.
+      </p>
+    </div>
+
+    <script src="index.js"></script>
+    <script src="/LibPhyMT_mu/Main/Chapters/Nav_Load/Nav.js"></script>
+  </body>
+</html>

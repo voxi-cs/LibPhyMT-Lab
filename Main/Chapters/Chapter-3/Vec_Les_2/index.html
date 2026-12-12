@@ -1,0 +1,1476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Introduction to Vector Spaces, Subspaces and Matrices.</title>
+    <link rel="icon" href="/LibPhyMT_mu/Main/Navigation-bar/Tab_log.png" />
+
+    <!-- Core styles -->
+    <link rel="stylesheet" href="/LibPhyMT_mu/Main/Equation-style-sheet/Uni_CSS.css" />
+    <link rel="stylesheet" href="index.css" />
+    <link
+      rel="stylesheet"
+      href="/LibPhyMT_mu/Main/Equation-style-sheet/Equation_Style.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Computer+Modern:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Computer+Modern+Sans:wght@300;400;500;600;700&family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,7<PASSWORD>;0,8<PASSWORD>;0,9<PASSWORD>&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/polyfill/3.115.0/polyfill.min.js?features=es6"></script>
+
+    <!-- MathJax -->
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <!-- Prism (syntax highlighting) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+  </head>
+
+  <body>
+    <!-- Navigation Bar -->
+    <div id="navbar-container"></div>
+
+    <!-- Chapter Title -->
+    <div class="title-container">
+      <h1 id="title">
+
+        <!-- NEW: full background overlay -->
+        <div class="title-overlay"></div>
+
+        <span class="Subject" data-mini="false">Lesson-2</span>
+
+        <div class="tc">
+          <span class="inner-box">
+            Introduction to Vectors Space, Sub-Space and Matrices.
+          </span>
+        </div>
+
+      </h1>
+    </div>
+    <div id="Publication_info">
+      <span class="pub-info">
+        <i class="fas fa-calendar-alt"></i> Published 10 Oct 2026
+      </span>
+      <span class="pub-info">
+        <i class="fas fa-clock"></i> Updated 10 Oct 2026
+      </span>
+      <span class="pub-info">
+        <i class="fas fa-feather-alt"></i> Lesson by
+        <a href="/LibPhyMT_mu/Main/About/index.html">Monjurul Hasan Nabil</a>
+      </span>
+    </div>
+
+    <!-- Quote Section -->
+    <div class="quote-container">
+      <blockquote>
+        “One must be able to say at all times—instead of points, straight lines, and planes—tables, chairs, and beer mugs.”
+        <br />
+        <span>— David Hilbert</span>
+      </blockquote>
+    </div>
+
+    >
+    
+    <div class="content">
+      <h1>Introduction</h1>
+      <p>
+        In this lesson we will talk about Vector Space, Sub-Space and
+        some basics of Matrices. This lesson is going to be more abstract and rigorous; this is
+        so that it helps the reader in their academics while keeping in mind the
+        reader might want to explore more abstract subjects from their genuine
+        interest, like functional analysis on this site.
+      </p>
+      <p>
+        The idea of Vector Space and Sub-Space can be quite abstract, but here
+        we will try to translate smoothly so that the reader can grasp the
+        fundamental idea of Vector Space and Sub-Space.
+      </p>
+      <p>
+        There are several applications of Vector Space and Sub-Space, directly
+        or indirectly. In this section we won't be discussing these
+        applications, but we will build the foundation first. Later, in other
+        lessons, we will discuss these applications after we have finished our
+        prerequisites so the reader can truly understand them.
+      </p>
+
+      <h1>Vectors</h1>
+      <p>
+        If you don't have a good grasp on the basics of vectors we recommend you
+        first read our
+        <a href="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Vec_Les_1.html">Lesson-1</a>
+        where we discussed basics of vectors and matrices.
+      </p>
+      <p>
+        You may have heard the basic definition that a vector is a mathematical object that has a
+        <strong>magnitude</strong> and a <strong>direction</strong>, and while it is true that vectors in
+        two dimensions can be represented as arrows and thus the length of the arrow can be interpreted as the magnitude and the direction it is pointing
+        toward is the direction, this is not really a mathematical definition but rather an interpretation of a certain type of vector. This simplistic view doesn't really hold up
+        when we move to more abstract settings such as: polynomials, matrices, continuous functions, and infinite sequences — all of these can be considered vectors, and we can and in fact
+        do work with them as vectors in abstract vector spaces. Thus we need to break free from the intuitive idea of vectors and submerge our feet into vector space, which will allow us to understand what a vector is more accurately.
+      </p>
+      <p>
+        In this section we will walk through various concepts that
+        will allow us to arrive at a rigorous definition of a vector, starting with <strong>vector space</strong>.
+      </p>
+      <p>
+        Regardless, we will see the definition of a vector soon, but essentially vectors are mathematical
+        objects, and one of the advantages they have is that they can be used to represent a wide variety of phenomena in different fields. Beyond pure mathematics,
+        vectors are mostly used in <strong>Physics</strong> and
+        <strong>Computer Science</strong>.
+      </p>
+      <p>
+        We shall first start by talking about the representation of vectors so that we can clear up some basic ideas about vectors, and then we will move on to more abstract concepts.
+      </p>
+      <h3>Representation of Vectors</h3>
+      <p>
+        In a finite-dimensional vector space, once a basis is chosen, each vector can be represented by an ordered list of scalars called its coordinates:
+        \((x_1, x_2, \dots, x_n)\). In the standard coordinate space \(\mathbb{F}^n\), we commonly write these coordinates as a column vector, such as
+        \(\begin{bmatrix} 2 \\ 3 \\ 6 \end{bmatrix}\) or
+        \(\begin{pmatrix} 2 \\ 3 \\ 6 \end{pmatrix}\), though row-vector notation
+        \(\begin{bmatrix} 2 & 3 & 6 \end{bmatrix}\) is also used. These coordinates belong to the underlying field, such as \(\mathbb{R}\) or \(\mathbb{C}\).
+        When working with real coordinate spaces, we can also represent a vector geometrically as an arrow from the origin to the point
+        \((x_1, x_2, \dots, x_n)\). We will use this representation throughout the lesson to develop our geometric intuition.
+      </p>
+      <p>
+        Not every vector space is finite-dimensional. For example, \(\mathbb{R}^2\) is a two-dimensional vector space consisting of all ordered pairs of real numbers \((x_1,x_2)\), and more generally, \(\mathbb{R}^n\) is an \(n\)-dimensional vector space for \(n\in\mathbb{N}\). There are also infinite-dimensional vector spaces, as we will see later. Here, we are mainly concerned with finite-dimensional real coordinate spaces, particularly \(\mathbb{R}^2\) and \(\mathbb{R}^3\), so that we can understand the geometric intuition behind the concepts. This intuition will be helpful when we move towards more abstract ideas. However, one must not sacrifice mathematical rigour for the sake of intuition, and the reader must keep that in mind.
+      </p>
+      <h3>Column vectors and Row vectors</h3>
+
+      <p>
+        In coordinate linear algebra, vectors in \(\mathbb F^n\) are commonly
+        represented as \(n\times 1\) column matrices, while \(1\times n\) row
+        matrices are called row vectors. Here, \(\mathbb F\) denotes a field,
+        such as \(\mathbb R\) or \(\mathbb C\).
+      </p>
+
+      <p>
+        Column vectors are written vertically, with their components
+        \(x_1,x_2,\dots,x_n\) arranged from top to bottom, whereas row vectors
+        are written horizontally. Both are matrices, but they play different
+        roles in linear algebra.
+      </p>
+
+      <div class="Animation">
+        <figure class="media">
+          <img
+            width="960"
+            height="540"
+            src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/Vec_1_ManimCE_v0.19.2.png"
+            alt="Illustration of column and row vector representations"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+
+      <p>
+        Column vectors are the standard way of representing vectors in a
+        coordinate vector space. More precisely, once we choose a basis for
+        a vector space, we can represent each vector by a column containing
+        its coordinates relative to that basis. This is a coordinate
+        representation; an abstract vector space does not necessarily
+        consist of tuples or matrices.
+      </p>
+
+      <p>
+        Row vectors have another important interpretation: they can represent
+        <strong>linear functionals</strong>, which are elements of the
+        <strong>dual space</strong>. A linear functional is a linear map
+        \(f:\mathbb F^n\to\mathbb F\) that takes a vector as input and
+        produces a scalar as output.
+      </p>
+
+      <p>
+        For example, consider a row vector
+        \[
+          \mathbf a^T =
+          \begin{bmatrix}
+            a_1 & a_2 & \cdots & a_n
+          \end{bmatrix}
+        \]
+        and a column vector
+        \[
+          \mathbf x =
+          \begin{bmatrix}
+            x_1\\
+            x_2\\
+            \vdots\\
+            x_n
+          \end{bmatrix}.
+        \]
+        Their matrix product is
+        \[
+          \mathbf a^T\mathbf x
+          =
+          a_1x_1+a_2x_2+\cdots+a_nx_n.
+        \]
+        This is a scalar. In fact, the row vector defines a linear
+        functional through the map
+        \[
+          f(\mathbf x)=\mathbf a^T\mathbf x.
+        \]
+        Every linear functional on \(\mathbb F^n\) can be represented by
+        a unique row vector once the standard coordinates are chosen.
+      </p>
+
+      <p>
+        For real coordinate vectors, this row-by-column multiplication
+        corresponds to the usual dot product when the row contains the
+        components of the first vector. However, for complex vectors, we
+        must be more careful: the standard Hermitian inner product involves
+        complex conjugation, usually written using the conjugate transpose
+        \(\mathbf a^*\), rather than simply the transpose \(\mathbf a^T\).
+        Thus, a general linear functional and an inner product should not
+        be treated as the same thing.
+      </p>
+
+      <p>
+        Row vectors representing linear functionals are also known as
+        <strong>covectors</strong>. In differential geometry, covectors
+        play an important role: a smooth field of covectors is called a
+        <strong>differential 1-form</strong> or simply a <strong>one-form</strong>.
+        We will return to these ideas when we study dual spaces and
+        differential geometry.
+      </p>
+      <h3>Vectors in 2-Dimension</h3>
+      <p>
+        In \(\mathbb{R}^2\), a vector with two components \( v_1 \) and \( v_2 \) corresponds to a
+        point in the \(xy\)-plane, and the vector can be represented as the
+        directed line segment from the origin \((0,0)\) to the point \( (v_1, v_2) \).
+        Below we show an example of a representing vectors of \(\mathbb{R}^2\) on the \(xy\)-plane:
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2.png"
+              alt="Manim rendering showing a vector illustration"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Videos/Vec_1.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+      <p>
+        Vector addition is an operation where if \(\vec{v} = \begin{pmatrix} v_1
+        \\ v_2 \end{pmatrix}\) and \(\vec{w} = \begin{pmatrix} w_1 \\ w_2
+        \end{pmatrix}\), then vector addition is: \[ \vec{v} + \vec{w} =
+        \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} + \begin{pmatrix} w_1 \\ w_2
+        \end{pmatrix} = \begin{pmatrix} v_1 + w_1 \\ v_2 + w_2 \end{pmatrix} \]
+        Let the vectors be \(\vec{v} = \begin{pmatrix} 2 \\ 4 \end{pmatrix}\)
+        and \(\vec{w} = \begin{pmatrix} 3 \\ 2 \end{pmatrix}\). Then the
+        addition of these two vectors is: \[ \vec{v} + \vec{w} = \begin{pmatrix}
+        2 \\ 4 \end{pmatrix} + \begin{pmatrix} 3 \\ 2 \end{pmatrix} =
+        \begin{pmatrix} 5 \\ 6 \end{pmatrix} \] Below shows what it
+        geometrically looks like when we add these two vectors:
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2 _2.png"
+              alt="Manim rendering showing vector addition"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2_2.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Videos/Vec_1_add_1.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+      <p>
+        Geometrically, when we add two vectors what basically happens is that
+        we translate either of the vectors so its tail coincides with the head of the other vector.
+        The resultant vector goes from the tail of the first to the head of the translated second vector.
+      </p>
+      <h3>Scalar Multiplication</h3>
+      <p>
+        Scalar multiplication is a vector operation: if we have a vector
+        \(\vec{v} = \begin{pmatrix} v_1 \\ v_2 \end{pmatrix}\) then scalar
+        multiplication is the operation \(c\vec{v}\) where \(c\) is a scalar
+        such that: \[ c\vec{v} = c \cdot \begin{pmatrix} v_1 \\ v_2
+        \end{pmatrix} = \begin{pmatrix} cv_1 \\ cv_2 \end{pmatrix} \] What
+        scalar multiplication does is it scales the vector's components by an
+        amount \(c\) and hence the whole vector gets scaled by a factor of
+        \(c\). Below in the animation we can see what happens to a vector when
+        it is being scaled by a scalar \(c\):
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_sc_ManimCE_v0.19.2.png"
+              alt="Manim rendering showing scalar multiplication of a vector"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_sc_ManimCE_v0.19.2.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Videos/Vec_1 sm.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+      <p>
+        When \(c>0\) the vector gets scaled by a factor of \(c\), and when \(c \lt 0\) the vector gets scaled by a factor of \(|c|\) and also gets flipped in the opposite direction. And when \(c=0\) the vector gets scaled to the zero vector. All three scenarios are shown in the above animation.
+      </p>
+      <h3>Linear Combination</h3>
+      <p>
+        Given some vectors \(\vec{v}_1,\vec{v}_2,\dots,\vec{v}_n\), their linear
+        combination is defined as: \[ L = c_1 \vec{v}_1 + c_2 \vec{v}_2 + \dots
+        + c_n \vec{v}_n \] Where \(c_i \in \mathbb{F}\) (the \(c\)'s could be
+        real or complex).
+      </p>
+      <p>
+        We can show an example. Let there be three vectors \(\vec{v}_1=
+        \begin{pmatrix} 2 \\ 4\end{pmatrix}\), \(\vec{v}_2 = \begin{pmatrix} 3
+        \\ 2\end{pmatrix}\) and \(\vec{v}_3 = \begin{pmatrix} 2 \\
+        2\end{pmatrix}\), and let the scalars be \(c_1 = 0.5\), \(c_2 = 2\) and
+        \(c_3 = 1.5\). So their linear combination is: \[ c_1 \vec{v}_1 + c_2
+        \vec{v}_2 + c_3 \vec{v}_3 = 0.5\begin{pmatrix} 2 \\ 4\end{pmatrix} +
+        2\begin{pmatrix} 3 \\ 2\end{pmatrix} + 1.5\begin{pmatrix} 2 \\
+        2\end{pmatrix} = \begin{pmatrix} 10 \\ 9\end{pmatrix}. \] (Note: the
+        third term uses \(\vec{v}_3=\begin{pmatrix}2\\2\end{pmatrix}\), not
+        \(\vec{v}_2\).)
+      </p>
+
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2_lc.png"
+              alt="Manim rendering showing linear combination of vectors"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2_lc.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Videos/Vec_1_lc.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+
+      <p>
+        Above we can see how a linear combination for three vectors looks. There
+        is another important concept about linear combination: span.
+      </p>
+
+      <h2>Vectors in 3-Dimension</h2>
+      <p>
+        A vector in \(\mathbb{R}^3\) is a vector with three components
+        \(v_1\), \(v_2\) and \(v_3\). Vectors in this space can be thorught of as arrows with a
+        starting point from origin to an endpoint in xyz space.
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/TD_vec_ManimCE_v0.19.2.png"
+              alt="Manim rendering showing a 3D vector"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/TD_vec_ManimCE_v0.19.2.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Videos/TD_vec.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+
+      <h2>Vector Space</h2>
+        <p>
+          A <strong>vector space</strong> is a set of objects called vectors, together
+          with two operations: vector addition and scalar multiplication. These
+          operations must satisfy certain axioms, and the scalars must belong to a
+          field \(\mathbb{F}\).
+        </p>
+
+        <p>
+          A particular example of a vector space is \(\mathbb{F}^n\), the set of all
+          ordered \(n\)-tuples whose components belong to a field \(\mathbb{F}\):
+          \[
+            \mathbb{F}^n =
+            \left\{
+              (x_1,x_2,\dots,x_n) : x_i \in \mathbb{F}
+            \right\}.
+          \]
+          For example, when \(\mathbb{F}=\mathbb{R}\), we write this space as
+          \(\mathbb{R}^n\), and when \(\mathbb{F}=\mathbb{C}\), we write it as
+          \(\mathbb{C}^n\). More generally, \(\mathbb{F}^n\) is an
+          \(n\)-dimensional vector space over \(\mathbb{F}\). Its elements are called
+          vectors.
+        </p>
+
+        <p>
+          In \(\mathbb{F}^n\), vector addition and scalar multiplication are defined
+          componentwise. For example,
+          \[
+            (x_1,\dots,x_n)+(y_1,\dots,y_n)
+            =
+            (x_1+y_1,\dots,x_n+y_n)
+          \]
+          and
+          \[
+            c(x_1,\dots,x_n)
+            =
+            (cx_1,\dots,cx_n),
+          \]
+          where \(c,x_i,y_i\in\mathbb{F}\).
+          These operations satisfy the axioms of a vector space, which we will
+          introduce below.
+        </p>
+
+        <p>
+          Consider \(\mathbb{V}=\mathbb{F}^n\), where \(n=2\) and
+          \(\mathbb{F}=\mathbb{C}\). Then \(\mathbb{V}=\mathbb{C}^2\) is the set of
+          all ordered pairs of complex numbers. Its elements can be represented
+          as column vectors:
+          \[
+            \mathbf{v} =
+            \begin{pmatrix}
+              a+b\mathrm{i} \\
+              c+d\mathrm{i}
+            \end{pmatrix},
+            \qquad a,b,c,d\in\mathbb{R}.
+          \]
+        </p>
+
+        <p>
+          <strong>Note:</strong> \(\mathbb{F}\) stands for a field. Some familiar
+          examples are \(\mathbb{Q}\), \(\mathbb{R}\), and \(\mathbb{C}\). The
+          scalars of a vector space must belong to its underlying field.
+        </p>
+
+        <div class="definition-box">
+          <p>
+            <strong class="DEF">DEFINITION: Vector Space</strong>
+            A <strong>vector space</strong> over a field \(\mathbb{F}\) is a set
+            \(\mathbb{V}\) equipped with two operations: vector addition and scalar
+            multiplication. These operations are defined as follows:
+          </p>
+
+          <p class="equation">
+            \[
+              + : \mathbb{V} \times \mathbb{V} \longrightarrow \mathbb{V}
+            \]
+          </p>
+
+          <p class="equation">
+            \[
+              \cdot : \mathbb{F} \times \mathbb{V} \longrightarrow \mathbb{V}
+            \]
+          </p>
+
+          <p>
+            The first operation assigns a vector in \(\mathbb{V}\) to every pair of
+            vectors in \(\mathbb{V}\), while the second assigns a vector in
+            \(\mathbb{V}\) to every scalar-vector pair. We denote these operations
+            by \(\mathbf{v}+\mathbf{w}\) and \(a\mathbf{v}\), respectively.
+            They must satisfy the following properties:
+          </p>
+
+          <h4>Commutativity:</h4>
+          <p class="equation">
+            \[
+              \mathbf{v} + \mathbf{w} = \mathbf{w} + \mathbf{v}
+              \quad \text{for all} \quad
+              \mathbf{v},\mathbf{w} \in \mathbb{V}.
+            \]
+          </p>
+
+          <h4>Associativity of Vector Addition:</h4>
+          <p class="equation">
+            \[
+              (\mathbf{v} + \mathbf{w}) + \mathbf{u}
+              =
+              \mathbf{v} + (\mathbf{w} + \mathbf{u})
+              \quad \text{for all} \quad
+              \mathbf{v},\mathbf{w},\mathbf{u} \in \mathbb{V}.
+            \]
+          </p>
+
+          <h4>Compatibility of Scalar Multiplication:</h4>
+          <p class="equation">
+            \[
+              (ab)\mathbf{v} = a(b\mathbf{v})
+              \quad \text{for all} \quad
+              a,b \in \mathbb{F},\ \mathbf{v} \in \mathbb{V}.
+            \]
+          </p>
+
+          <h4>Additive Identity:</h4>
+          <p class="equation">
+            There exists an element \(\mathbf{0} \in \mathbb{V}\) such that
+            \[
+              \mathbf{v} + \mathbf{0} = \mathbf{v}
+              \quad \text{for all} \quad
+              \mathbf{v} \in \mathbb{V}.
+            \]
+            We call \(\mathbf{0}\) the zero vector.
+          </p>
+
+          <h4>Additive Inverse:</h4>
+          <p class="equation">
+            For every \(\mathbf{v} \in \mathbb{V}\), there exists
+            \(\mathbf{w} \in \mathbb{V}\) such that
+            \[
+              \mathbf{v} + \mathbf{w} = \mathbf{0}.
+            \]
+          </p>
+
+          <h4>Scalar Identity:</h4>
+          <p class="equation">
+            \[
+              1\mathbf{v} = \mathbf{v}
+              \quad \text{for all} \quad
+              \mathbf{v} \in \mathbb{V},
+            \]
+            where \(1\) is the multiplicative identity of the field
+            \(\mathbb{F}\).
+          </p>
+
+          <h4>Distributive Properties:</h4>
+          <p class="equation">
+            \[
+              a(\mathbf{v} + \mathbf{w})
+              = a\mathbf{v} + a\mathbf{w}
+            \]
+            and
+            \[
+              (a+b)\mathbf{v}
+              = a\mathbf{v} + b\mathbf{v},
+            \]
+            for all \(a,b \in \mathbb{F}\) and
+            \(\mathbf{v},\mathbf{w} \in \mathbb{V}\).
+          </p>
+        </div>
+
+        <p>
+          Keep this in mind: throughout many lessons, we will mostly talk about
+          \(\mathbb{V}=\mathbb{F}^n\), but \(\mathbb{F}^n\) is not the only
+          vector space. There are also vector spaces consisting of functions and
+          infinite sequences, for example.
+        </p>
+
+        <p>
+          One such example is the space of all continuous real-valued or
+          complex-valued functions defined on the closed, bounded interval
+          \([a,b]\). We denote this space by \(C([a,b];\mathbb{F})\), where
+          \(\mathbb{F}=\mathbb{R}\) or \(\mathbb{C}\). For two functions
+          \(f,g\in C([a,b];\mathbb{F})\) and a scalar \(c\in\mathbb{F}\), addition
+          and scalar multiplication are defined pointwise:
+          \[
+            (f+g)(x)=f(x)+g(x),
+            \qquad
+            (cf)(x)=cf(x).
+          \]
+        </p>
+
+        <p>
+          Another example is the sequence space \(\ell^p(\mathbb{F})\), consisting
+          of real or complex sequences \(x=(x_n)\) whose absolute values raised to
+          the \(p\)-th power have a finite sum, for \(1\leq p \lt \infty\). It is
+          defined as:
+          \[
+            \ell^p(\mathbb{F}) =
+            \left\{
+              x=(x_n)_{n=1}^{\infty}\in\mathbb{F}^{\mathbb{N}} :
+              \sum_{n=1}^{\infty}|x_n|^p \lt \infty
+            \right\}.
+          \]
+          The corresponding \(p\)-norm is:
+          \[
+            \|x\|_p =
+            \left(
+              \sum_{n=1}^{\infty}|x_n|^p
+            \right)^{1/p}.
+          \]
+        </p>
+
+        <p>
+          For \(p=\infty\), we have the space of all bounded real or complex
+          sequences, denoted by \(\ell^\infty(\mathbb{F})\):
+          \[
+            \ell^\infty(\mathbb{F}) =
+            \left\{
+              x=(x_n)_{n=1}^{\infty}\in\mathbb{F}^{\mathbb{N}} :
+              \sup_{n\in\mathbb{N}}|x_n| \lt \infty
+            \right\}.
+          \]
+          Its norm is defined by:
+          \[
+            \|x\|_\infty =
+            \sup_{n\in\mathbb{N}}|x_n|.
+          \]
+          For sequences \(x=(x_n)\), \(y=(y_n)\), and a scalar \(c\in\mathbb{F}\),
+          addition and scalar multiplication are defined componentwise:
+          \[
+            (x+y)_n=x_n+y_n,
+            \qquad
+            (cx)_n=cx_n.
+          \]
+        </p>
+
+        <p>
+          There are many such examples of abstract vector spaces, and we will
+          discuss them in later chapters of functional analysis. For now, we will
+          focus on the vector space \(\mathbb{F}^n\).
+        </p>
+
+        <p>
+          Now, more casually speaking: the space \(\mathbb{R}^n\) consists of all
+          column vectors \(\mathbf{v}\) with \(n\) real components, and the space
+          \(\mathbb{C}^n\) consists of all column vectors \(\mathbf{v}\) with
+          \(n\) complex components.
+          <strong>Note:</strong> Throughout our lesson, when we speak of a vector
+          \(\mathbf{v} \in \mathbb{F}^n\), we mean that \(\mathbf{v}\) is a column
+          vector rather than a row vector. A space of row vectors can represent
+          the dual space once a basis is fixed. Until we cover dual spaces later
+          in this chapter, we will treat vectors as column vectors unless we
+          explicitly say a vector is a row vector.
+        </p>
+
+      <div class="examples-and-proofs">
+        <p>
+          We can give some examples of \(\mathbb{R}^n\), such as
+          \(\mathbb{R}^2\), \(\mathbb{R}^3\), and \(\mathbb{R}^5\). The set
+          \(\mathbb{R}^2\) can be thought of as a plane — it is the set of all
+          ordered pairs of real numbers: \[ \mathbb{R}^2 = \{(x,y) : x,y \in
+          \mathbb{R}\}. \] Examples of elements of \(\mathbb{R}^2\) are
+          \(\mathbf{v} = \begin{pmatrix}2 \\ 3\end{pmatrix}\) and \(\mathbf{w} =
+          \begin{pmatrix}6 \\ 9\end{pmatrix}\). Similarly, for \(\mathbb{R}^3\):
+          \[ \mathbb{R}^3 = \{(x,y,z) : x,y,z \in \mathbb{R}\}. \] Examples of
+          elements of \(\mathbb{R}^3\) are \(\mathbf{a} = \begin{pmatrix}2 \\ 3
+          \\ 9\end{pmatrix}\) and \(\mathbf{b} = \begin{pmatrix}6 \\ 9 \\
+          2\end{pmatrix}\). In general, \[ \mathbb{R}^n = \{(v_1,v_2,\dots,v_n)
+          : v_i \in \mathbb{R}\ \text{for } i=1,\dots,n\}, \] and \[
+          \mathbb{C}^n = \{(v_1,v_2,\dots,v_n) : v_i \in \mathbb{C}\ \text{for }
+          i=1,\dots,n\}. \]
+        </p>
+
+        <div class="equation-type2">
+          <h4>Proof: Unique Additive Identity</h4>
+          <p>
+            We stated the additive identity axiom as \(\mathbf{v} + \mathbf{0} =
+            \mathbf{v}\). One natural question is: what is this \(\mathbf{0}\),
+            and how many such vectors are there in a vector space? Intuitively
+            we call it the zero vector and expect it to be unique. That
+            intuition can be turned into a short, rigorous proof using only the
+            axiom of additive identity.
+          </p>
+          <p>
+            Suppose \(\mathbf{0}_0\) and \(\mathbf{0}_1\) are both additive
+            identities in a vector space \(\mathbb{V}\). Then, using the fact
+            that \(\mathbf{0}_0\) is an identity for every vector and
+            \(\mathbf{0}_1\) is an identity for every vector, we have \[
+            \mathbf{0}_1 = \mathbf{0}_1 + \mathbf{0}_0 \quad\text{(since
+            \(\mathbf{0}_0\) is an identity)} \] and also \[ \mathbf{0}_1 +
+            \mathbf{0}_0 = \mathbf{0}_0 \quad\text{(since \(\mathbf{0}_1\) is an
+            identity)}. \] Combining these equalities gives \(\mathbf{0}_1 =
+            \mathbf{0}_0\). Hence the additive identity is unique.
+            <span class="qed"></span>
+          </p>
+        </div>
+
+        <div class="equation-type2">
+          <h4>Proof: Unique Additive Inverse</h4>
+          <p>Every element of a vector space has a unique additive inverse.</p>
+          <p>
+            Let \(\mathbb{V}\) be a vector space and fix
+            \(\mathbf{v}\in\mathbb{V}\). Suppose \(\mathbf{w}_0\) and
+            \(\mathbf{w}_1\) are both additive inverses of \(\mathbf{v}\); that
+            is, \[ \mathbf{w}_0 + \mathbf{v} = \mathbf{0} \quad\text{and}\quad
+            \mathbf{w}_1 + \mathbf{v} = \mathbf{0}, \] where \(\mathbf{0}\) is
+            the (unique) additive identity. Then \[ \mathbf{w}_0 = \mathbf{w}_0
+            + \mathbf{0} = \mathbf{w}_0 + (\mathbf{w}_1 + \mathbf{v}) =
+            (\mathbf{w}_0 + \mathbf{w}_1) + \mathbf{v} = (\mathbf{w}_0 +
+            \mathbf{v}) + \mathbf{w}_1 = \mathbf{0} + \mathbf{w}_1 =
+            \mathbf{w}_1, \] where we used associativity and the defining
+            equalities of \(\mathbf{w}_0\) and \(\mathbf{w}_1\). Thus
+            \(\mathbf{w}_0 = \mathbf{w}_1\), so the additive inverse of
+            \(\mathbf{v}\) is unique.
+            <span class="qed"></span>
+          </p>
+        </div>
+      </div>
+      <h2>
+        Linear Independence and Span
+      </h2>
+      <p>
+        We have shown that a linear combination is an operation on vectors that belong to a vector space. The vectors are scaled by scalars and added up, giving us a new vector that also belongs to the vector space.
+        \[
+          \mathbf{L} = c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \dots + c_n\mathbf{v}_n
+        \]
+        where \(\mathbf{v}_i, \mathbf{L} \in \mathbb{V}\) and \(c_i \in \mathbb{F}\).
+      </p>
+      <p>
+        Below in the animation, we can see a linear combination of three vectors and how the resultant vector changes as we change and try different values of
+        \(c_1,c_2,c_3\). We can see that as we change the values of the coefficients, the magnitude and direction of the resultant vector change, and its endpoint moves around the \(xy\)-plane.
+        But does this happen for every set of vectors? Are there vectors we can linearly combine and get a resultant vector that is restricted to certain regions or
+        points? That is what we are going to explore now.
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2_lc.png"
+              alt="Animation showing a linear combination of three vectors as their coefficients change"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2_lc.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Videos/Vec_1_lc.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+
+      <h3>Linear Independence and Dependence</h3>
+      <p>
+        Given a linear combination:
+        \[
+          \mathbf{L} = c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \dots + c_n\mathbf{v}_n
+        \]
+        the vectors \(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n \in \mathbb{V}\) are said to be linearly independent if the only way for \(\mathbf{L}\) to be
+        zero is by making all \(c_i\)'s zero. In other words, for every choice of scalars \(c_1,c_2,\dots,c_n\):
+        \[
+          \mathbf{L} = \mathbf{0}
+          \implies
+          c_1 = c_2 = \dots = c_n = 0.
+        \]
+        Otherwise, the vectors are said to be linearly dependent.
+      </p>
+      <p>
+        To understand it better, let's look at the animation below:
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img_1.png"
+              alt="Animation showing two linearly independent vectors in the xy-plane"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img_1.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Videos/vid1.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+      <p>
+        Here we can see that by changing the values of the constants, our resultant vector has the potential to reach every point on the \(xy\)-plane.
+        Our specific choice for the vectors was
+        \(\mathbf{v}_1 = \begin{pmatrix} 2 \\ 4 \end{pmatrix}\)
+        and
+        \(\mathbf{v}_2 = \begin{pmatrix} 3 \\ 2 \end{pmatrix}\).
+        In this particular case, since we have two vectors in \(\mathbb{R}^2\), the fact that their linear combinations can reach every point on the plane tells us that they are linearly independent.
+        This does not happen for every linearly independent set of vectors, as we will see when we look at vectors in \(\mathbb{R}^3\).
+      </p>
+      <p>
+        If the vectors were not linearly independent, we could write their linear combination as:
+        \[
+          \mathbf{0} = c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \dots + c_n\mathbf{v}_n
+        \]
+        where at least one of the coefficients is nonzero. Suppose \(c_i \ne 0\). We can then write:
+        \[
+          \mathbf{v}_i =
+          -\sum_{\substack{j=1\\j\ne i}}^n \frac{c_j}{c_i}\mathbf{v}_j.
+        \]
+        Since \(c_i\) is not zero, we can divide by it and express \(\mathbf{v}_i\) as a linear combination of the other vectors. This means that at least one vector can be written in terms of the others, and hence the vectors are linearly dependent.
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img_2.png"
+              alt="Animation showing two linearly dependent vectors"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img_2.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Videos/vid_2.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+      <p>
+        Here above in the animation we can see that the two vectors are scaled by different amounts and lie along the same line through the origin, but point in opposite directions. The angle between the two scaled vectors is \(180^\circ\). For our specific choice of vectors, we have:
+        \[
+          \mathbf{0} =
+          1 \cdot \begin{pmatrix} 2 \\ 4 \end{pmatrix}
+          - 2 \cdot \begin{pmatrix} 1 \\ 2 \end{pmatrix}
+          =
+          \begin{pmatrix} 0 \\ 0 \end{pmatrix}.
+        \]
+        Thus we call them linearly dependent. We can also see that by changing the values of the constants we can reach every point that lies on the straight line that passes through the origin and has the slope \(4/2=2\), or \(y=2x\). In the \(xy\)-plane, two linearly dependent vectors always produce a vector via linear combination that is restricted to the same line through the origin, provided at least one of the vectors is nonzero.
+      </p>
+
+      <h3>Span</h3>
+      <p>
+        <strong>Span</strong> is the set of all linear combinations of a list of vectors \(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n\) in the vector space \(\mathbb{V}\).
+        The set is denoted by \(\mathrm{span}(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n)\).
+        \[
+          \mathrm{span}(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n)
+          =
+          \left\{
+            c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \dots + c_n\mathbf{v}_n
+            : c_1, \dots, c_n \in \mathbb{F}
+          \right\}.
+        \]
+      </p>
+      <p>
+        We will go back to our previous two animations:
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img_1.png"
+              alt="Animation showing the span of two linearly independent vectors in the xy-plane"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img_1.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Videos/vid1.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+      <br>
+      <br>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2_lc.png"
+              alt="Animation showing the span of three vectors in the xy-plane"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Images/Vec_1_ManimCE_v0.19.2_lc.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_1/Videos/Vec_1_lc.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+      <p>
+        Notice that in the first animation, the two vectors are linearly independent. We saw previously one case where, because the vectors were dependent, the resultant vector was strictly restricted to a line. But here the resultant vector is not restricted to a line. Since we have two linearly independent vectors in \(\mathbb{R}^2\), their linear combinations can reach every possible point on the plane.
+        In the second animation, we can also see how the resultant vector can reach every point on the plane. However, having three vectors in \(\mathbb{R}^2\) does not mean they are linearly independent. Any three vectors in \(\mathbb{R}^2\) are linearly dependent, even though they can still span the whole plane.
+      </p>
+      <p>
+        In the case of vectors in 3D space, it is a little different. Below in the animation we see two vectors in 3D space. By changing the values of the constants the resultant vector moves around, accessing different points:
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img_3.png"
+              alt="Animation showing the linear combination of two vectors in 3D space"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img_3.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Videos/LinearCombination3D.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+      <p>
+        Notice that our resultant vector is restricted to a plane. Look carefully below, we have shown the plane:
+      </p>
+
+      <p>
+        This is because we have two linearly independent vectors in 3D space. The plane they span does not have to be the \(xy\)-plane; it depends on the two vectors. But how do we reach points outside this plane? Well, we add a third vector that is not in the plane spanned by the first two vectors. In other words, it cannot be written as a linear combination of those two vectors. This third vector gives us a direction outside the plane, allowing our resultant vector to access all points in 3D space. Below we show that via the animation:
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img6.png"
+              alt="Animation showing three vectors spanning 3D space"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img6.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Videos/vid5.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+      <p>
+        Going back to <strong>Span</strong>, span is the set of all vectors that are reachable using linear combinations of vectors \(\mathbf{v}_1,\mathbf{v}_2,\dots,\mathbf{v}_n \in \mathbb{V}\).
+        And it is denoted by \(\mathrm{span}(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n)\).
+      </p>
+      <p>
+        In real coordinate spaces, the span of vectors can take different forms depending on the vectors. For example, if the span is a line through the origin, then it is a one-dimensional subspace, isomorphic to \(\mathbb{R}\). If the span is a plane through the origin in \(\mathbb{R}^3\), then it is a two-dimensional subspace, isomorphic to \(\mathbb{R}^2\). And if the vectors span the whole space, then we say they span the whole \(\mathbb{R}^m\), when the vectors belong to \(\mathbb{R}^m\).
+      </p>
+      <p>
+        Remember that even though we showed examples of spanning a line, a plane, and the whole space, these are not the only possibilities. The span could also be the zero subspace or a higher-dimensional subspace, depending on the vectors and the ambient space.
+      </p>
+
+      <h2>Subspace</h2>
+      <p>
+        We know what a vector space is.
+        A <strong>subspace</strong> is a subset of a vector space that is also a vector space under the same addition and scalar multiplication operations inherited from the original vector space. Note that being a subset does not necessarily mean it is also a vector space. If it is a subset of a vector space and does not follow the axioms of a vector space under these inherited operations, then it is just a subset. More formally:
+      </p>
+      <div class="definition-box">
+        <p>
+          <strong class="DEF">DEFINITION: Subspace</strong>
+          Let \(\mathbb{V}\) be a vector space over a field \(\mathbb{F}\). A subset \(\mathbb{U}\) of \(\mathbb{V}\) is called a <strong>subspace</strong> if it is itself a vector space over the same field \(\mathbb{F}\), under the operations inherited from \(\mathbb{V}\).
+        </p>
+
+        <p>
+          To check whether a subset is a subspace, it is enough to verify the following three conditions:
+        </p>
+
+        <h4>Additive Identity:</h4>
+        <p>
+          \(\mathbf{0} \in \mathbb{U}\)
+        </p>
+
+        <h4>Closed Under Addition:</h4>
+        <p>
+          \[
+            \mathbf{u},\mathbf{w} \in \mathbb{U}
+            \implies
+            \mathbf{u}+\mathbf{w} \in \mathbb{U}.
+          \]
+        </p>
+
+        <h4>Closed Under Scalar Multiplication:</h4>
+        <p>
+          \[
+            a \in \mathbb{F},\quad \mathbf{u} \in \mathbb{U}
+            \implies
+            a\mathbf{u} \in \mathbb{U}.
+          \]
+        </p>
+
+        <p>
+          <strong class="DEF">Example:</strong>
+          \[
+            \mathbb{U}
+            =
+            \{(x_1,x_2,0):x_1,x_2\in\mathbb{F}\}
+          \]
+          is a subspace of \(\mathbb{F}^3\). It is a two-dimensional vector space over \(\mathbb{F}\), and it is isomorphic to \(\mathbb{F}^2\). When \(\mathbb{F}=\mathbb{R}\), we can picture it as the \(xy\)-plane inside \(\mathbb{R}^3\).
+        </p>
+      </div>
+
+      <p>
+        Let's look at a few simple examples:
+      </p>
+      <p>
+        A line passing through the origin in \(\mathbb{R}^2\) or \(\mathbb{R}^3\) is a one-dimensional subspace, isomorphic to \(\mathbb{R}\). For example, in \(\mathbb{R}^2\), a line through the origin can be defined by a homogeneous linear equation:
+        \[
+          ax+by=0,
+        \]
+        where \(a\) and \(b\) are not both zero. In \(\mathbb{R}^3\), a line through the origin generally requires two independent homogeneous linear equations.
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img5.png"
+              alt="Animation showing a line through the origin as a one-dimensional subspace"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img5.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Videos/vid4.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+      <p>
+        A plane that passes through the origin in \(\mathbb{R}^3\) is a two-dimensional subspace. The plane can be defined by an equation of the form
+        \[
+          c_1x+c_2y+c_3z=0,
+        \]
+        where \(c_1,c_2,c_3\) are not all zero.
+      </p>
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img_3.png"
+              alt="Animation showing a plane through the origin spanned by two vectors in 3D space"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img_3.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Videos/LinearCombination3D.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+      <p>
+        The reason these lines and planes must pass through the origin is that a subspace must contain the zero vector. In \(\mathbb{R}^2\) and \(\mathbb{R}^3\), we represent the zero vector by the origin. Alright, but given the vectors, how do
+        we find the space that they span?
+      </p>
+
+      <div class="cm-example-card">
+        <div class="cm-labels-row">
+          <div class="cm-badge cm-badge--example">EXAMPLE</div>
+        </div>
+        <p>
+          Given the linearly independent vectors
+          \(\mathbf{v}_1 = \begin{pmatrix} 2.2 \\ 0.8 \\ 0.5 \end{pmatrix}\)
+          and
+          \(\mathbf{v}_2 = \begin{pmatrix} -0.8 \\ 2.0 \\ 1.1 \end{pmatrix}\),
+          what is the plane that they span? Find \(\operatorname{span}(\mathbf{v}_1,\mathbf{v}_2)\).
+        </p>
+        <br>
+        <br>
+        <p>
+          We have the vectors
+          \(\mathbf{v}_1 = \begin{pmatrix} 2.2 \\ 0.8 \\ 0.5 \end{pmatrix}\)
+          and
+          \(\mathbf{v}_2 = \begin{pmatrix} -0.8 \\ 2.0 \\ 1.1 \end{pmatrix}\).
+          Since these two vectors are linearly independent in \(\mathbb{R}^3\), they span a plane through the origin.
+        </p>
+        <p>
+          Let
+          \(\mathbf{X} = \begin{pmatrix} x \\ y \\ z \end{pmatrix}\)
+          be an arbitrary vector in \(\mathbb{R}^3\). We want to find the condition that \(\mathbf{X}\) must satisfy to belong to the plane spanned by \(\mathbf{v}_1\) and \(\mathbf{v}_2\).
+          To do this, we first need a vector \(\mathbf{n}\) that is perpendicular to both \(\mathbf{v}_1\) and \(\mathbf{v}_2\). Such a vector is called a normal vector to the plane.
+        </p>
+        <p>
+          Since we are working in Euclidean \(\mathbb{R}^3\), we can find \(\mathbf{n}\) by taking the cross product of \(\mathbf{v}_1\) and \(\mathbf{v}_2\). Then we get:
+          \[
+            \mathbf{n}
+            =
+            \begin{pmatrix} 2.2 \\ 0.8 \\ 0.5 \end{pmatrix}
+            \times
+            \begin{pmatrix} -0.8 \\ 2.0 \\ 1.1 \end{pmatrix}
+            =
+            \begin{pmatrix} -0.12 \\ -2.82 \\ 5.04 \end{pmatrix}.
+          \]
+        </p>
+        <div class="Animation">
+          <div class="Cont_ent">
+            <figure class="media">
+              <img
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img4.png"
+                alt="Animation illustrating the normal vector to the plane spanned by two vectors"
+                loading="lazy"
+              />
+            </figure>
+
+            <figure class="media">
+              <video
+                controls
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img4.png"
+              >
+                <source
+                  src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Videos/vid3.mp4"
+                  type="video/mp4"
+                />
+                Your browser does not support the video tag.
+              </video>
+            </figure>
+          </div>
+        </div>
+        <p>
+          Since \(\mathbf{n}\) is perpendicular to both \(\mathbf{v}_1\) and \(\mathbf{v}_2\), it is also perpendicular to every linear combination of them. Therefore, every vector \(\mathbf{X}\) in their span must satisfy:
+          \[
+            \mathbf{n}\cdot\mathbf{X}=0.
+          \]
+          Substituting our normal vector and taking the dot product, we get:
+          \[
+            \begin{aligned}
+              0
+              &= \begin{pmatrix} -0.12 \\ -2.82 \\ 5.04 \end{pmatrix}
+              \cdot
+              \begin{pmatrix} x \\ y \\ z \end{pmatrix}\\
+              &= -0.12x-2.82y+5.04z.
+            \end{aligned}
+          \]
+          Thus, every vector in the span satisfies the equation
+          \[
+            -0.12x-2.82y+5.04z=0.
+          \]
+          Equivalently, multiplying through and simplifying:
+          \[
+            2x+47y-84z=0.
+          \]
+        </p>
+        <p>
+          This equation describes a plane through the origin. We have shown that every vector in the span belongs to this plane. Conversely, the plane is two-dimensional, and the span is also two-dimensional because \(\mathbf{v}_1\) and \(\mathbf{v}_2\) are linearly independent. Since the span is contained in the plane and both have the same dimension, they must be equal. Therefore, the equation above describes exactly the plane spanned by \(\mathbf{v}_1\) and \(\mathbf{v}_2\), as shown in the animation below:
+        </p>
+        <div class="Animation">
+          <div class="Cont_ent">
+            <figure class="media">
+              <img
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img_3.png"
+                alt="Animation showing the plane spanned by the two given vectors in 3D space"
+                loading="lazy"
+              />
+            </figure>
+
+            <figure class="media">
+              <video
+                controls
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Images/img_3.png"
+              >
+                <source
+                  src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_2/Videos/LinearCombination3D.mp4"
+                  type="video/mp4"
+                />
+                Your browser does not support the video tag.
+              </video>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        So span is basically the set of all vectors that can be obtained as linear combinations of some given vectors. In a coordinate space, we can picture these vectors as points, but mathematically the span is a set of vectors.
+      </p>
+
+      <h2>Column space</h2>
+      <p>
+        Column space is a specific type of <strong>subspace</strong>. Given an \(m\times n\) matrix \(A\) over a field \(\mathbb{F}\), the column space is the subspace of \(\mathbb{F}^m\) spanned by the column vectors of the matrix. We denote it by \(\operatorname{Col}(A)\).
+      </p>
+      <p>
+        Given an example, assume we have the matrix:
+        \[
+          A =
+          \begin{bmatrix}
+            1 & 0 & 0 \\
+            0 & 1 & -1 \\
+            2 & 0 & -1
+          \end{bmatrix}.
+        \]
+        Its column vectors are:
+        \[
+          \mathbf{a}_1 =
+          \begin{pmatrix} 1\\0\\2 \end{pmatrix},
+          \qquad
+          \mathbf{a}_2 =
+          \begin{pmatrix} 0\\1\\0 \end{pmatrix},
+          \qquad
+          \mathbf{a}_3 =
+          \begin{pmatrix} 0\\-1\\-1 \end{pmatrix}.
+        \]
+        The column space is the set of all linear combinations of these columns:
+        \[
+          
+            \operatorname{Col}(A)
+            = \operatorname{span}\{\mathbf{a}_1,\mathbf{a}_2,\mathbf{a}_3\}\\
+            = \left\{
+              c_1\mathbf{a}_1+c_2\mathbf{a}_2+c_3\mathbf{a}_3:
+              c_1,c_2,c_3\in\mathbb{F}
+            \right\}.
+
+        \]
+        Since \(\det(A)=-1\ne0\), the columns are linearly independent and therefore span the whole \(\mathbb{F}^3\):
+        \[
+          \operatorname{Col}(A)=\mathbb{F}^3.
+        \]
+      </p>
+      <p>
+        To see an example where the column space is a proper subspace of the ambient space, consider another matrix:
+        \[
+          B =
+          \begin{bmatrix}
+            1 & 0 & 1\\
+            0 & 1 & 1\\
+            0 & 0 & 0
+          \end{bmatrix}.
+        \]
+        Its columns are:
+        \[
+          \mathbf{b}_1 =
+          \begin{pmatrix} 1\\0\\0 \end{pmatrix},
+          \qquad
+          \mathbf{b}_2 =
+          \begin{pmatrix} 0\\1\\0 \end{pmatrix},
+          \qquad
+          \mathbf{b}_3 =
+          \begin{pmatrix} 1\\1\\0 \end{pmatrix}.
+        \]
+        Therefore,
+        \[
+          
+            \operatorname{Col}(B)
+            =\operatorname{span}\{\mathbf{b}_1,\mathbf{b}_2,\mathbf{b}_3\}\\
+            =\left\{
+              (c_1+c_3,c_2+c_3,0):
+              c_1,c_2,c_3\in\mathbb{F}
+            \right\}\\
+            =\left\{
+              (x,y,0):x,y\in\mathbb{F}
+            \right\}.
+          
+        \]
+        This is a two-dimensional subspace of \(\mathbb{F}^3\). When \(\mathbb{F}=\mathbb{R}\), we can picture it as the \(xy\)-plane.
+      </p>
+      <p>
+        Column space is a special type of subspace and in upcoming lessons we will see it used often. There are also row space, null space, left null space, etc.
+      </p>
+      <p>
+        In this lesson we have learnt about vector space, subspace, and dived more deeply into linear combination, linear independence and dependence. As we progress through the lessons we will understand these concepts more. As usual, go to your textbook and use this as a side reference for better understanding and solve a few problems so
+        that you actually understand the material instead of getting the feeling of understanding.
+      </p>
+    </div>
+    <div class="content_1">
+        <!-- Resources Section -->
+    <div class="resources-section">
+      <div class="resources-header">
+        <span class="resources-label">Resources</span>
+      </div>
+      <div class="resources-outer">
+        <div class="resources-grid">
+
+          <div class="resource-card">
+            <div class="resource-card__icon"><i class="fas fa-book"></i></div>
+            <div class="resource-card__body">
+              <span class="resource-card__type">Textbook</span>
+              <p class="resource-card__title">Linear Algebra Done Right</p>
+              <span class="resource-card__sub">Sheldon Axler — Ch. 1-2</span>
+            </div>
+          </div>
+          <div class="resource-card">
+            <div class="resource-card__icon"><i class="fas fa-book"></i></div>
+            <div class="resource-card__body">
+              <span class="resource-card__type">Textbook</span>
+              <p class="resource-card__title">Introduction to Linear Algebra, 5th edition.</p>
+              <span class="resource-card__sub">Gilbert Strang — Ch.2</span>
+            </div>
+          </div>
+          <div class="resource-card">
+            <div class="resource-card__icon"><i class="fas fa-video"></i></div>
+            <div class="resource-card__body">
+              <span class="resource-card__type">Video</span>
+              <p class="resource-card__title">Essence of Linear Algebra</p>
+              <span class="resource-card__sub">3Blue1Brown — YouTube</span>
+            </div>
+          </div>
+          <div class="resource-card resource-card--image">
+            <div class="resource-card__icon"><i class="fas fa-image"></i></div>
+            <div class="resource-card__body">
+              <span class="resource-card__type">Image</span>
+              <p class="resource-card__title">Islamic Geometric Art</p>
+              <span class="resource-card__sub">Pattern in Islamic Art — https://patterninislamicart.com/</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <script src="index.js"></script>
+    <script src="/LibPhyMT_mu/Main/Chapters/Nav_Load/Nav.js"></script>
+  </body>
+</html>

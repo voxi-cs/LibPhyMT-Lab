@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linear Algebra: Linear Transformation</title>
+    <link rel="icon" href="/LibPhyMT_mu/Main/Navigation-bar/Tab_log.png" />
+
+    <!-- Core styles -->
+    <link
+      rel="stylesheet"
+      href="/LibPhyMT_mu/Main/Equation-style-sheet/Uni_CSS.css"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <link
+      rel="stylesheet"
+      href="/LibPhyMT_mu/Main/Equation-style-sheet/Equation_Style.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Computer+Modern:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Computer+Modern+Sans:wght@300;400;500;600;700&family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+
+    <!-- Polyfills and tools -->
+
+    <!-- MathJax -->
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <!-- Prism (syntax highlighting) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+  </head>
+
+  <body>
+    <!-- Navigation Bar -->
+    <div id="navbar-container"></div>
+
+    <div class="title-container">
+      <h1 id="title">
+        <!-- NEW: full background overlay -->
+        <div class="title-overlay"></div>
+
+        <span class="Subject" data-mini="false">Lesson-5</span>
+
+        <div class="tc">
+          <span class="inner-box"> Linear Transformation. </span>
+        </div>
+      </h1>
+    </div>
+    <div id="Publication_info">
+      <span class="pub-info">
+        <i class="fas fa-calendar-alt"></i> Published 10 Oct 2026
+      </span>
+      <span class="pub-info">
+        <i class="fas fa-clock"></i> Updated 10 Oct 2026
+      </span>
+      <span class="pub-info">
+        <i class="fas fa-feather-alt"></i> Lesson by
+        <a href="/LibPhyMT_mu/Main/About/index.html">Monjurul Hasan Nabil</a>
+      </span>
+    </div>
+
+    <!-- Quote Section -->
+    <div class="quote-container">
+      <blockquote>
+        "The essential thing is thus the group of transformations; the number of
+        dimensions to be assigned to a manifold is only of secondary
+        importance."
+        <br />
+        <span
+          >— Felix Klein, A Comparative Review of Recent Researches in Geometry
+          (1893)</span
+        >
+      </blockquote>
+    </div>
+    <div class="content">
+      <p>
+        In the lesson we will look into a very important and essential concept
+        of linear algebra. We call it <strong>Linear Transformation</strong>. It
+        is at the core of the study of linear algebra. In our upcoming lessons
+        we will use visualization and concepts and try to make sense of topics
+        in terms of Linear Transformation.
+      </p>
+      <p>
+        The goal of this lesson is to make you comfortable with the topic and
+        give you deeper insight into matrices and vector spaces, and show you
+        how matrices are not just a tool for handling computation but rather how
+        they can encode information into themselves and by applying the matrix
+        on objects can transform the object.
+      </p>
+      <p>
+        It is important that to master this concept you go back to your textbook
+        and solve a few hard problems so that these things are not just a vague
+        idea to you but so that you can actually apply this visualized approach
+        to linear algebra.
+      </p>
+
+      <h2>Transformation of Vectors</h2>
+
+      <p>
+        When we multiply a vector by a matrix it gives us a new vector. It is
+        not necessary that the new vector is going to be totally new from the
+        original vector we had, but the matrix in a way "transforms" our
+        original vector.
+      </p>
+      <p>
+        We can transform a vector by putting it in a function that takes in our
+        vector and maps it to a new vector, and hence a transformation. There
+        are many possibilities for a function and so there are many possible
+        ways to transform a vector, but in this lesson we will focus on a
+        specific type of transformation, that is what we call a
+        <strong>Linear Transformation</strong>.
+      </p>
+      <p>
+        In linear algebra, to represent a function we will use \(T\) instead of
+        \(f\), \(T\) for transform. A transform can be thought of as a function
+        that takes in a vector from a finite-dimensional vector space and
+        multiplies it by a matrix to produce a new vector in a new finite
+        dimensional vector space. This can be written as: \[ T(\mathbf v) =
+        \mathbf A \mathbf v \] Or a transformation that takes in a vector from
+        \(\mathbb R^n\) and produces the magnitude of the vector can be written
+        as a transformation \(T : \mathbb R^n \to \mathbb R\): \[ T(\mathbf v) =
+        \sqrt{\mathbf v \cdot \mathbf v} \] This is an example of a
+        transformation. But whether it is a linear transformation or not is a
+        different matter, which we will discuss later. This particular function
+        is not a linear transformation. Indeed, \[ T(c\mathbf v) = \|c\mathbf
+        v\| = |c|\|\mathbf v\| = |c|T(\mathbf v) \] which is not equal to
+        \(cT(\mathbf v)\) for every real scalar \(c\). For example, take
+        \(c=-1\) and any nonzero vector \(\mathbf v\).
+      </p>
+      <p>
+        A transform acts on vectors. In linear algebra, when we study vector
+        transformations, we do not just study what happens to a single specific
+        vector but we also want to know what happens to a whole vector space
+        when the transformation acts on it. For \(\mathbb R^2\) and \(\mathbb
+        R^3\) we can also visualize what happens to the vectors after choosing a
+        basis. Remember that in this chapter of linear algebra when we talk
+        about vector spaces we mainly talk about finite-dimensional vector
+        spaces if not otherwise mentioned. We talk about infinite-dimensional
+        vector spaces in a later chapter on functional analysis. A vector is an
+        abstract mathematical object, not necessarily an arrow. In \(\mathbb
+        R^2\) and \(\mathbb R^3\), we can represent vectors geometrically as
+        arrows or, after choosing a basis, by their coordinates as points in the
+        coordinate space. Thus, in the cases of \(\mathbb R^2\) and \(\mathbb
+        R^3\), we can visualize vectors as points on a grid. When visualizing a
+        \(\mathbb R^2\) or \(\mathbb R^3\) vector space, drawing an arrow for
+        every vector quickly becomes cluttered. So in this lesson, when we
+        animate a grid, we mainly look at points associated with vectors: the
+        points at which the arrows representing those vectors end. We will look
+        at points on a grid to better understand what a transformation does to
+        the set of vectors of the vector space. As you will see, one important
+        part of this is choosing a coordinate system, and here we will mainly
+        work in the standard Cartesian coordinate system. Below we show a
+        demonstration of that:
+      </p>
+
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Images/img_1.png"
+              alt="Manim rendering showing linear combination of vectors"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Images/img_1.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Videos/vid_1.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+
+      <h2>Linear Transformations/Maps</h2>
+
+      <p>
+        We talked about transformation. It is a function that changes a vector
+        to another vector. But a linear transformation is a specific kind of
+        transformation. The word "linear" represents two properties a function
+        must obey. These properties are <strong>Additivity</strong> and
+        <strong>Homogeneity</strong>. A transformation must follow these rules
+        in order to be called linear. Bellow we define linear transformation
+        more properly:
+      </p>
+      <div class="definition-box">
+        <p>
+          <strong class="DEF">Definition: Linear Transformation</strong>
+          A <strong>Linear Transformation</strong> from a vector space
+          \(\mathbb{V}\) to \(\mathbb{W}\) is a function \(T: \mathbb{V} \to
+          \mathbb{W}\) that obeys the following rules:
+        </p>
+        <h4>Additivity:</h4>
+        <p class="equation">
+          \[ T\left(\mathbf{u}+\mathbf{v}\right) = T\left(\mathbf{u}\right) +
+          T\left(\mathbf{v}\right) \text{ for all } \mathbf{u},\mathbf{v} \in
+          \mathbb{V} \]
+        </p>
+        <h4>Homogeneity:</h4>
+        <p class="equation">
+          \[ T\left(c\mathbf{u}\right) = cT\left(\mathbf{u}\right) \text{ for
+          all } \mathbf{u} \in \mathbb{V} \text{ and } c \in \mathbb{F} \]
+        </p>
+      </div>
+      <p>
+        The result of these properties, <strong>Additivity</strong> and
+        <strong>Homogeneity</strong>, is that any straight line in the space
+        maps to another straight line or a single point after we transform the
+        vectors that define the straight line. They also make sure that the
+        origin, or the zero vector, maps to the origin. While we cannot directly
+        visualize the full geometry of \(\mathbb R^n\) for \(n>3\), we can still
+        get some idea by watching an animation on a grid. These animations
+        illustrate the behavior in low-dimensional real vector spaces; they do
+        not prove that a transformation is linear. For general vector spaces
+        over \(\mathbb F\), these properties can be established mathematically,
+        as we will see later.
+      </p>
+
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Images/img_2.png"
+              alt="Manim rendering showing linear combination of vectors"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Images/img_2.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Videos/vid_2.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+
+      <p>
+        Here you can see that the grid lines remain straight and the origin
+        remains at its original position. This animation illustrates an example
+        of a linear transformation. However, the appearance of the grid alone
+        does not prove that a transformation is linear; linearity must be
+        established by checking additivity and homogeneity. Below we show an
+        example of a transformation that seems linear but truly is not.
+      </p>
+
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Images/img_3.png"
+              alt="Manim rendering showing linear combination of vectors"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Images/img_3.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Videos/vid_3.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+
+      <p>
+        In these two animations, the first one illustrates a linear
+        transformation, and the second one illustrates a transformation that is
+        not linear. Even though the origin maps to itself in both
+        transformations, in the second one the vertical and horizontal lines
+        remain straight, but the other lines drawn on the grid curve due to the
+        transformation. Since a linear transformation maps every straight line
+        to a straight line or a point, this shows that the second transformation
+        is not linear but just a transformation.
+      </p>
+
+      <p>
+        What the definition of a linear transformation means is that, let us say
+        we have a linear transformation \(T\), it takes in one vector and gives
+        us another vector. Doing this for all vectors in a vector space called
+        \(\mathbb V\) gives us a new set of vectors, called the image of \(T\).
+        More precisely: \[ \operatorname{Im}(T) = \{T(\mathbf{v}) : \mathbf{v}
+        \in \mathbb{V}\} \subseteq \mathbb{W} \] Here, \(\mathbb W\) is the
+        codomain, while \(\operatorname{Im}(T)\) is the
+        <strong>image</strong> or <strong>range</strong> of \(T\), equivalently
+        the image of \(\mathbb V\) under \(T\).
+      </p>
+
+      <p>
+        A Linear Transformation can be \(\mathbb R^n \to \mathbb R^m\), and
+        could also be \(\mathbb R^n \to \mathbb C^m\) or \(\mathbb C^n \to
+        \mathbb C^m\). Let us say we have a vector \(\begin{pmatrix} x_1 \\ x_2
+        \end{pmatrix}\) in \(\mathbb R^2\), and let us say we have a linear
+        transformation \(T\) that takes vectors in \(\mathbb R^2\) and gives a
+        vector in \(\mathbb R^3\). What it means is that: \[ T:\mathbb R^2 \to
+        \mathbb R^3,\qquad T\!\left(\begin{pmatrix} x_1 \\ x_2
+        \end{pmatrix}\right) = \begin{pmatrix} x_1' \\ x_2' \\ x_3'
+        \end{pmatrix} \]
+      </p>
+
+      <p>
+        Below we can see how a collection of vectors transforms as we apply the
+        linear transformation \(\mathbb R^2 \to \mathbb R^2\).
+      </p>
+
+      <div class="Animation">
+        <div class="Cont_ent">
+          <figure class="media">
+            <img
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Images/img_4.png"
+              alt="Manim rendering showing linear combination of vectors"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Images/img_4.png"
+            >
+              <source
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Videos/vid_4.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+        </div>
+      </div>
+
+      <p>
+        This animation shows an example of linear transformation and how points
+        and grids transform due to it. This particular transformation is called
+        a shear transformation.
+      </p>
+
+      <p>
+        A linear transformation keeps the origin or the zero vector at its
+        place, meaning it maps the zero vector to the zero vector: \[ T(\mathbf
+        0_{\mathbb V}) = \mathbf 0_{\mathbb W}. \] A transformation that
+        translates the entire space by a nonzero vector is not linear. This does
+        not mean that every vector stays in place: a linear transformation can
+        move nonzero vectors, but it must keep the zero vector fixed. Also, by
+        the <strong>Additivity</strong> and <strong>Homogeneity</strong> rules,
+        a linear transformation must obey: \[ T(c_1 \mathbf v + c_2 \mathbf u) =
+        c_1 T(\mathbf v) + c_2 T(\mathbf u) \] We can test this for a matrix
+        transformation. Let us say we have the following transformation: \[
+        T(\mathbf v) = \mathbf A \mathbf v \] then, if we put \(T(c_1 \mathbf v
+        + c_2 \mathbf u)\) we get: \[ T(c_1 \mathbf v + c_2 \mathbf u) = \mathbf
+        A (c_1 \mathbf v + c_2 \mathbf u) \\ = \mathbf A(c_1 \mathbf v) +
+        \mathbf A(c_2 \mathbf u) \\ = c_1 \mathbf A(\mathbf v) + c_2 \mathbf
+        A(\mathbf u) \\ = c_1T(\mathbf v) + c_2T(\mathbf u) \] So hence that
+        implies \(T(\mathbf v) = \mathbf A \mathbf v\) is linear.
+      </p>
+
+      <p>
+        Now I believe it is a great time to show a few examples so that these
+        rules make more sense and so that the reader can grasp this concept more
+        strongly.
+      </p>
+      <div class="cm-example-card">
+        <div class="cm-labels-row">
+          <div class="cm-badge cm-badge--example">EXAMPLE</div>
+        </div>
+
+        <p>
+          Show that the transformation \(T : \mathbb R^2 \to \mathbb R^3\),
+          defined by \[ T\begin{pmatrix}x\\y\end{pmatrix} =
+          \begin{pmatrix}x\\y\\0\end{pmatrix}, \] is a
+          <strong>Linear Transformation</strong>.
+        </p>
+
+        <br />
+
+        <p>
+          We have seen that for a transformation to be linear, it must obey the
+          <strong>Additivity</strong> and <strong>Homogeneity</strong>
+          rules. To prove that \(T\) is linear, we must make sure it obeys these
+          rules. We can do this by showing that for any two vectors and any two
+          scalars \(c_1,c_2\in\mathbb R\), \[ T(c_1\mathbf v+c_2\mathbf u) =
+          c_1T(\mathbf v)+c_2T(\mathbf u). \]
+        </p>
+
+        <p>
+          Let us assume we have two vectors \[ \mathbf v =
+          \begin{pmatrix}x_1\\y_1\end{pmatrix}, \qquad \mathbf u =
+          \begin{pmatrix}x_2\\y_2\end{pmatrix} \] in \(\mathbb R^2\). We start
+          with the left-hand side and apply the definition of \(T\): \[
+          \begin{aligned} T\left( c_1\begin{pmatrix}x_1\\y_1\end{pmatrix} +
+          c_2\begin{pmatrix}x_2\\y_2\end{pmatrix} \right) &= T\left(
+          \begin{pmatrix} c_1x_1+c_2x_2\\ c_1y_1+c_2y_2 \end{pmatrix} \right)\\
+          &= \begin{pmatrix} c_1x_1+c_2x_2\\ c_1y_1+c_2y_2\\ 0 \end{pmatrix}\\
+          &= \begin{pmatrix} c_1x_1\\ c_1y_1\\ 0 \end{pmatrix} + \begin{pmatrix}
+          c_2x_2\\ c_2y_2\\ 0 \end{pmatrix}\\ &=
+          c_1\begin{pmatrix}x_1\\y_1\\0\end{pmatrix} +
+          c_2\begin{pmatrix}x_2\\y_2\\0\end{pmatrix}\\ &=
+          c_1T\left(\begin{pmatrix}x_1\\y_1\end{pmatrix}\right) +
+          c_2T\left(\begin{pmatrix}x_2\\y_2\end{pmatrix}\right). \end{aligned}
+          \] We have obtained the right-hand side. Since the two sides are equal
+          for any vectors and any scalars \(c_1,c_2\in\mathbb R\), \(T\)
+          satisfies the linearity rule. Therefore, \(T\) is a Linear
+          Transformation.
+        </p>
+      </div>
+      <div class="equation-type2">
+        <h4>
+          Proof: Linear Transformation Maps a Line in \(\mathbb V\) to a Line or
+          a Point in \(\mathbb W\)
+        </h4>
+
+        <p>
+          Assume a line \(\mathbf L\) in \(\mathbb V\). A line is defined as: \[
+          \mathbf L = \{\mathbf x_0+t\mathbf v:t\in\mathbb F\}, \quad
+          \text{where }\mathbf x_0,\mathbf v\in\mathbb V \text{ and }\mathbf
+          v\neq\mathbf 0. \] Here \(\mathbf x_0\) is a fixed point on the line
+          and \(\mathbf v\) is a fixed direction vector. As \(t\) varies over
+          \(\mathbb F\), the vector \(t\mathbf v\) moves along the direction of
+          \(\mathbf v\), and adding \(\mathbf x_0\) shifts it to form the line
+          \(\mathbf L\).
+        </p>
+
+        <p>Below we show how the definition makes sense.</p>
+
+        <div class="Animation">
+          <div class="Cont_ent">
+            <figure class="media">
+              <img
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Images/img_5.png"
+                alt="Manim rendering showing a line formed by a direction vector"
+                loading="lazy"
+              />
+            </figure>
+
+            <figure class="media">
+              <video
+                controls
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Images/img_5.png"
+              >
+                <source
+                  src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Videos/vid_5.mp4"
+                  type="video/mp4"
+                />
+                Your browser does not support the video tag.
+              </video>
+            </figure>
+          </div>
+        </div>
+
+        <p>
+          Now, let us apply a linear transformation \(T:\mathbb V\to\mathbb W\)
+          to every vector in the line \(\mathbf L\). The resulting set of
+          transformed vectors is: \[ \mathbf L'=T(\mathbf L) = \{T(\mathbf
+          x_0+t\mathbf v):t\in\mathbb F\}. \] Since \(T\) is a linear
+          transformation, using its properties of
+          <strong>Additivity</strong> and <strong>Homogeneity</strong>, we get:
+          \[ \begin{aligned} \mathbf L' &= \{T(\mathbf x_0)+T(t\mathbf
+          v):t\in\mathbb F\}\\ &= \{T(\mathbf x_0)+tT(\mathbf v):t\in\mathbb
+          F\}. \end{aligned} \] Notice that both \(T(\mathbf x_0)\) and
+          \(T(\mathbf v)\) belong to \(\mathbb W\), since \(T\) maps vectors
+          from \(\mathbb V\) into \(\mathbb W\).
+        </p>
+
+        <p>
+          Now, \(T(\mathbf x_0)\) is a fixed vector in \(\mathbb W\), and
+          \(T(\mathbf v)\) is also a fixed vector in \(\mathbb W\). We have two
+          possible cases:
+        </p>
+
+        <p>
+          <strong>Case 1: \(T(\mathbf v)\neq\mathbf 0_{\mathbb W}\)</strong>
+        </p>
+
+        <p>
+          In this case, \(T(\mathbf v)\) is a nonzero direction vector in
+          \(\mathbb W\). Therefore, \[ \mathbf L'= \{T(\mathbf x_0)+tT(\mathbf
+          v):t\in\mathbb F\} \] is a straight line in \(\mathbb W\).
+        </p>
+
+        <p>
+          <strong>Case 2: \(T(\mathbf v)=\mathbf 0_{\mathbb W}\)</strong>
+        </p>
+
+        <p>
+          In this case, we get: \[ \begin{aligned} \mathbf L' &= \{T(\mathbf
+          x_0)+t\mathbf 0_{\mathbb W}:t\in\mathbb F\}\\ &= \{T(\mathbf
+          x_0):t\in\mathbb F\}\\ &= \{T(\mathbf x_0)\}. \end{aligned} \]
+          Therefore, every vector on the original line maps to the same point
+          \(T(\mathbf x_0)\) in \(\mathbb W\).
+        </p>
+
+        <p>
+          Hence, a linear transformation maps every line in \(\mathbb V\) to
+          either a straight line or a single point in \(\mathbb W\).
+        </p>
+      </div>
+
+      <p>
+        In finite-dimensional vector spaces, we can represent a linear
+        transformation using a matrix. The matrix representation of a linear
+        transformation depends on the choice of basis for the domain and
+        codomain vector spaces. If we have a linear transformation \(T:
+        \mathbb{V} \to \mathbb{W}\) and we choose bases \(\mathcal B\) and
+        \(\mathcal C\) for \(\mathbb{V}\) and \(\mathbb{W}\), respectively, we
+        can represent \(T\) as a matrix \(A\) such that \[
+        [T(\mathbf{v})]_{\mathcal C} = A[\mathbf{v}]_{\mathcal B} \] for all
+        \(\mathbf{v} \in \mathbb{V}\). This allows us to perform computations
+        with linear transformations using matrix multiplication in the
+        finite-dimensional case.
+      </p>
+
+      <p>
+        In an infinite-dimensional vector space, we cannot generally represent a
+        linear transformation using an ordinary finite matrix. However, after
+        choosing Hamel bases, linear transformations can also be represented
+        using infinite matrices. In this representation, each column has only
+        finitely many nonzero entries, since each basis vector is mapped to a
+        finite linear combination of basis vectors. Infinite sums and
+        convergence become relevant in other settings, particularly when working
+        with operators on particular function spaces. An example of an
+        infinite-dimensional vector space is a
+        <strong>Function Space</strong>. Putting it simply for now, a function
+        space is a vector space where the elements are functions. In a function
+        space, the vectors are functions, and the vector-space operations are
+        defined on those functions. It is not a good idea to talk about them in
+        too much detail now, mainly because it may misguide you. We will return
+        to these spaces later.
+      </p>
+
+      <p>
+        A large part of the mathematical framework behind quantum mechanics and
+        QFT involves infinite-dimensional vector spaces. Infinite-dimensional
+        vector spaces are not limited to function spaces; they include many
+        other types of spaces, such as \(\ell^2\), the space of square-summable
+        sequences.
+      </p>
+      <h2>Linear Transformation of Finite Dimensional Vector Space.</h2>
+      <p>
+        In this section, we will look at how matrices actually form a linear
+        transformation. The main goal of this section is to make a connection
+        between matrices and linear transformations. In the next lesson, we will
+        look into more details about linear algebra such as
+        <strong>change of basis</strong>, <strong>choice of basis</strong>,
+        <strong>isomorphism</strong>, and
+        <strong>isomorphic</strong> transformations.
+      </p>
+      <p>
+        A linear transformation represented by an \(m \times n\) matrix is a
+        transformation that takes vectors from \(\mathbb F^n\) and maps them to
+        \(\mathbb F^m\). If we define it formally, we get:
+      </p>
+      <div class="definition-box">
+        <p>
+          <strong class="DEF">Definition:</strong> A linear transformation \(T:
+          \mathbb V \to \mathbb W\) represented by an \(m \times n\) matrix
+          \(\mathbf A\) is the transformation: \[ T(\mathbf v) = \mathbf A
+          \mathbf v \] where \(\mathbf v \in \mathbb V\), \(\mathbf A \mathbf v
+          \in \mathbb W\), and \(\mathbf A \in \mathbb F^{m \times n}\).
+        </p>
+        <p>
+          This kind of transformation is called a
+          <strong>matrix transformation</strong>, and \(\mathbf A\) is the
+          <strong>transformation matrix</strong>.
+        </p>
+      </div>
+      <p>
+        It is very easy to show that a matrix transformation is a linear
+        transformation. I will leave that to the reader as homework.
+      </p>
+      <div class="cm-example-card">
+        <div class="cm-labels-row">
+          <div class="cm-badge cm-badge--example">EXAMPLE</div>
+        </div>
+
+        <p>
+          Given a matrix transformation \(T(\mathbf v) = \mathbf A \mathbf v\),
+          where \[ \mathbf A = \begin{pmatrix} \frac{\sqrt{2}}{2} &
+          -\frac{\sqrt{2}}{2} \\ \frac{\sqrt{2}}{2} & \frac{\sqrt{2}}{2}
+          \end{pmatrix}, \] find the images of the standard basis vectors and
+          identify the transformation represented by \(\mathbf A\).
+        </p>
+
+        <br />
+
+        <p>
+          Let us assume, for instance, \(\mathbf v = \begin{pmatrix} 1 \\ 0
+          \end{pmatrix}\). Applying the transformation, we get: \[
+          \begin{aligned} T\left(\begin{pmatrix} 1 \\ 0 \end{pmatrix}\right) &=
+          \begin{pmatrix} \frac{\sqrt{2}}{2} & -\frac{\sqrt{2}}{2} \\
+          \frac{\sqrt{2}}{2} & \frac{\sqrt{2}}{2} \end{pmatrix} \begin{pmatrix}
+          1 \\ 0 \end{pmatrix}\\ &= \begin{pmatrix} \frac{\sqrt{2}}{2}\\
+          \frac{\sqrt{2}}{2} \end{pmatrix}. \end{aligned} \]
+        </p>
+
+        <p>
+          Let us look at another example. Let \(\mathbf v = \begin{pmatrix} 0 \\
+          1 \end{pmatrix}\). Then, applying the transformation, we get: \[
+          \begin{aligned} T\left(\begin{pmatrix} 0 \\ 1 \end{pmatrix}\right) &=
+          \begin{pmatrix} \frac{\sqrt{2}}{2} & -\frac{\sqrt{2}}{2} \\
+          \frac{\sqrt{2}}{2} & \frac{\sqrt{2}}{2} \end{pmatrix} \begin{pmatrix}
+          0 \\ 1 \end{pmatrix}\\ &= \begin{pmatrix} -\frac{\sqrt{2}}{2}\\
+          \frac{\sqrt{2}}{2} \end{pmatrix}. \end{aligned} \]
+        </p>
+
+        <p>
+          Notice something interesting? Calculating the angle between the vector
+          \(\mathbf v\) and the transformed vector seems to always give
+          \(45^\circ\) (using the formula \(\theta =
+          \cos^{-1}\left(\frac{\mathbf a \cdot \mathbf b} {\|\mathbf
+          a\|\|\mathbf b\|}\right)\)). In fact, that is true for any nonzero
+          vector we choose. Let us see why this is the case.
+        </p>
+
+        <p>
+          Let us take a general nonzero vector \[ \mathbf v = \begin{pmatrix} x
+          \\ y \end{pmatrix}. \] Applying the transformation, we get: \[ \mathbf
+          A\mathbf v = \frac{1}{\sqrt{2}} \begin{pmatrix} x-y\\ x+y
+          \end{pmatrix}. \] Now, calculating the dot product of the original
+          vector and its transformed vector, we get: \[ \begin{aligned} \mathbf
+          v\cdot\mathbf A\mathbf v &= \frac{x(x-y)+y(x+y)}{\sqrt{2}}\\ &=
+          \frac{x^2-xy+xy+y^2}{\sqrt{2}}\\ &= \frac{x^2+y^2}{\sqrt{2}}.
+          \end{aligned} \] We can also calculate the magnitude of the
+          transformed vector: \[ \begin{aligned} \|\mathbf A\mathbf v\|^2 &=
+          \frac{(x-y)^2+(x+y)^2}{2}\\ &= \frac{x^2-2xy+y^2+x^2+2xy+y^2}{2}\\ &=
+          x^2+y^2\\ &=\|\mathbf v\|^2. \end{aligned} \] Therefore, using the
+          formula for the angle between two vectors: \[ \begin{aligned}
+          \cos\theta &= \frac{\mathbf v\cdot\mathbf A\mathbf v} {\|\mathbf
+          v\|\|\mathbf A\mathbf v\|}\\ &= \frac{x^2+y^2} {\sqrt{2}\|\mathbf
+          v\|^2}\\ &=\frac{1}{\sqrt{2}}. \end{aligned} \] Hence, \[
+          \boxed{\theta=45^\circ}. \] Thus, for every nonzero vector \(\mathbf
+          v\in\mathbb R^2\), the vector \(\mathbf v\) and its transformed vector
+          \(\mathbf A\mathbf v\) make an angle of \(45^\circ\).
+        </p>
+
+        <p>
+          Below, we have shown how every nonzero vector rotates by \(45^\circ\)
+          from its original position as we apply the transformation matrix
+          \(\mathbf A\), and how the grid rotates by \(45^\circ\).
+        </p>
+
+        <div class="Animation">
+          <div class="Cont_ent">
+            <figure class="media">
+              <img
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Images/img_6.png"
+                alt="Manim rendering showing vectors rotated by 45 degrees"
+                loading="lazy"
+              />
+            </figure>
+
+            <figure class="media">
+              <video
+                controls
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Images/img_6.png"
+              >
+                <source
+                  src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Videos/vid_6.mp4"
+                  type="video/mp4"
+                />
+                Your browser does not support the video tag.
+              </video>
+            </figure>
+          </div>
+        </div>
+
+        <br />
+
+        <div class="Animation">
+          <div class="Cont_ent">
+            <figure class="media">
+              <img
+                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Images/img_7.png"
+                alt="Manim rendering showing a grid rotated by 45 degrees"
+                loading="lazy"
+              />
+            </figure>
+
+            <figure class="media">
+              <video
+                controls
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Images/img_7.png"
+              >
+                <source
+                  src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_5/Videos/vid_7.mp4"
+                  type="video/mp4"
+                />
+                Your browser does not support the video tag.
+              </video>
+            </figure>
+          </div>
+        </div>
+
+        <p>
+          This specific matrix that rotates all vectors in \(\mathbb R^2\) by
+          \(45^\circ\) counterclockwise is called a
+          <strong>45-degree rotation matrix</strong>. This transformation
+          rotates the Euclidean plane by \(45^\circ\) counterclockwise about the
+          origin, essentially rotating each vector in the plane by \(45^\circ\)
+          while keeping the origin fixed.
+        </p>
+
+        <p>
+          In general, a rotation matrix representing a rotation of \(\mathbb
+          R^2\) by an angle \(\theta\) is: \[ \boxed{ \mathcal R(\theta) =
+          \begin{pmatrix} \cos\theta & -\sin\theta\\ \sin\theta & \cos\theta
+          \end{pmatrix} } \]
+        </p>
+
+        <p>
+          In the example with \(\mathbf A\), it was \(\mathbf A=\mathcal
+          R(45^\circ)\).
+        </p>
+
+        <p>
+          <strong>Note: </strong> The \(\mathcal R(\theta)\) shown here is the
+          matrix representation of the rotation transformation with respect to
+          the standard basis. This matrix represents the rotation transformation
+          in standard coordinates. In another basis, the same geometric rotation
+          will generally have a different matrix representation.
+        </p>
+      </div>
+
+      <p>
+        This example shows how a linear transformation works in
+        finite-dimensional vector spaces. In finite-dimensional vector spaces,
+        every linear map between finite-dimensional vector spaces can be
+        represented by a matrix after choosing bases.
+      </p>
+
+      <h4>Computing the Matrix of a Linear Transformation \(T\)</h4>
+
+      <p>
+        Now let us see how we construct the matrix representation of a linear
+        transformation. The matrix of \(T\) is calculated with respect to two
+        bases: let them be \(\mathbf v_1, \dots, \mathbf v_n\) of \(\mathbb V\)
+        and \(\mathbf w_1, \dots, \mathbf w_m\) of \(\mathbb W\). What that
+        means is that we have to decide on a coordinate system to compute the
+        matrix associated with the linear transformation, and the chosen
+        coordinate systems of both \(\mathbb V\) and \(\mathbb W\) are defined
+        by bases. For different choices of bases, we may get different
+        coordinate systems and hence different transformation matrices
+        representing the same linear transformation.
+      </p>
+
+      <p>
+        We must choose a basis in both vector spaces \(\mathbb V\) and \(\mathbb
+        W\), where \(T : \mathbb V \to \mathbb W\), so that we can represent the
+        vectors in both vector spaces using the bases. Let \(\mathbf v \in
+        \mathbb V\), and let \(\mathbf v_1, \dots, \mathbf v_n\) be a basis of
+        \(\mathbb V\) and \(\mathbf w_1, \dots, \mathbf w_m\) be a basis of
+        \(\mathbb W\). Remember, we choose the bases independently from one
+        another. We can choose any basis of \(\mathbb V\) and any basis of
+        \(\mathbb W\), provided that each is a valid basis for its respective
+        vector space.
+      </p>
+
+      <p>
+        Now, if we represent our vector \(\mathbf v \in \mathbb V\) using the
+        basis vectors, we get: \[ \mathbf v = c_1 \mathbf v_1 + \dots + c_n
+        \mathbf v_n \] And if we apply the linear transformation to \(\mathbf
+        v\), we get something like: \[ T(\mathbf v) = c_1 T(\mathbf v_1) + \dots
+        + c_n T(\mathbf v_n) \] Notice here that this suggests that if we know
+        where the basis vectors land when we apply the transformation to all the
+        basis vectors \(\mathbf v_1,\dots, \mathbf v_n\) in \(\mathbb V\), then
+        that will allow us to know, for all vectors \(\mathbf v \in \mathbb V\),
+        how they will transform if we apply the linear transformation. So we
+        should examine how our basis vectors transform from \(\mathbb V\) to
+        \(\mathbb W\).
+      </p>
+
+      <p>
+        Applying the transformation to a basis vector \(\mathbf v_i\) will give
+        a transformed vector in \(\mathbb W\). Let \(\mathbb V\) and \(\mathbb
+        W\) be finite-dimensional vector spaces over the same field \(\mathbb
+        F\), with dimensions \(n\) and \(m\), respectively. Then the basis
+        vectors transform as: \[ T(\mathbf v_i) = a_{1i}\mathbf w_1 +
+        a_{2i}\mathbf w_2 + \dots + a_{mi}\mathbf w_m \] Here, the reason why we
+        wrote \(a_{mi}\) is so that we can put them in a matrix; soon you will
+        see why we want to put them in a matrix. Doing this for all basis
+        vectors gives us something like: \[ \begin{aligned} T(\mathbf v_1) &=
+        a_{11}\mathbf w_1 + a_{21}\mathbf w_2 + \dots + a_{m1}\mathbf w_m \\
+        T(\mathbf v_2) &= a_{12}\mathbf w_1 + a_{22}\mathbf w_2 + \dots +
+        a_{m2}\mathbf w_m \\ T(\mathbf v_3) &= a_{13}\mathbf w_1 + a_{23}\mathbf
+        w_2 + \dots + a_{m3}\mathbf w_m \\ &\vdots \\ T(\mathbf v_n) &=
+        a_{1n}\mathbf w_1 + a_{2n}\mathbf w_2 + \dots + a_{mn}\mathbf w_m
+        \end{aligned} \] Now here we would like to solve for the \(a_{ij}\)'s;
+        then we would be able to tell how the basis vectors map to \(\mathbb
+        W\). Alright, there is a slight issue: you might be wondering how we are
+        supposed to know what the left side of the equation is. Yes, we have
+        chosen the domain and codomain bases \(\mathbf v\)'s and \(\mathbf
+        w\)'s, but to solve for the \(a_{ij}\)'s we also need to know what
+        \(T(\mathbf v_i)\) is. And you are totally right. Actually, we calculate
+        \(T(\mathbf v_i)\) from the definition of \(T\). Sometimes you will see
+        \(T\) being defined as \[ T\begin{pmatrix} x \\ y \end{pmatrix} =
+        \begin{pmatrix} f(x,y) \\ g(x,y) \end{pmatrix}, \] or sometimes its
+        geometric definition, like a rotation: we could just rotate the basis
+        vector \(\mathbf v_i\) by \(\theta\) degrees to find what \(T(\mathbf
+        v_i)\) is. Sometimes it is defined physically. The point is that \(T\)
+        will be defined; after all, a linear transformation is an abstract map,
+        and without defining it first, we won't be able to apply any operation
+        using it. So, using the definition, we can easily deduce the
+        transformation of the basis.
+      </p>
+
+      <p>
+        After we are done solving for \(a_{ij}\), we can put them in a matrix,
+        and we will call it \(\mathcal{M}(T,\mathcal B,\mathcal C)\): \[
+        \mathcal{M}(T,\mathcal B,\mathcal C) = \begin{pmatrix} a_{11} & a_{12} &
+        \dots & a_{1n} \\ a_{21} & a_{22} & \dots & a_{2n} \\ \vdots & \vdots &
+        \ddots & \vdots \\ a_{m1} & a_{m2} & \dots & a_{mn} \end{pmatrix} \]
+        This is our transformation matrix for the linear transformation \(T\),
+        where \(\mathcal B=(\mathbf v_1,\dots,\mathbf v_n)\) is the domain basis
+        and \(\mathcal C=(\mathbf w_1,\dots,\mathbf w_m)\) is the codomain
+        basis. Because the matrix is also specific to the bases, you may also
+        write it as \(\mathcal{M}(T,(\mathbf v_1,\dots,\mathbf v_n), (\mathbf
+        w_1,\dots,\mathbf w_m))\). For any \(\mathbf v \in \mathbb V\), the
+        relationship between the transformation and its matrix representation
+        is: \[ [T(\mathbf v)]_{\mathcal C} = \mathcal{M}(T,\mathcal B,\mathcal
+        C) [\mathbf v]_{\mathcal B}. \]
+      </p>
+
+      <p>
+        It may be that we won't always be given a linear transformation defined
+        in the form \(T(x,y)\), but often it is possible from the definition of
+        \(T\), no matter how it is defined, to obtain something in the form
+        \(T(x,y)\) that encodes the information of how the transformation is
+        going to act on vectors in a vector space. Below, we show an example so
+        that all this makes more sense to you. Again, no amount of reading is
+        going to help you if you don't solve problems. You should go back to the
+        textbook you are following and solve a few problems to see how much you
+        understand all of this. Remember, this is just reading material that is
+        meant to be read with a textbook if you truly want to master these
+        concepts.
+      </p>
+
+      <div class="cm-example-card">
+        <div class="cm-labels-row">
+          <div class="cm-badge cm-badge--example">EXAMPLE</div>
+        </div>
+
+        <p>
+          Consider the linear transformation \(T: \mathbb{R}^4 \to
+          \mathbb{R}^3\) defined as: \[ T \begin{pmatrix} x_1 \\ x_2 \\ x_3 \\
+          x_4 \end{pmatrix} = \begin{pmatrix} f(x_1,x_2,x_3,x_4) \\
+          g(x_1,x_2,x_3,x_4) \\ h(x_1,x_2,x_3,x_4) \end{pmatrix} \] where \(f =
+          x_1 + 2x_2 - x_4\), \(g = 3x_1 - x_3\), and \(h = x_2 + x_3 + 4x_4\).
+          We want to find its matrix representation with respect to two chosen
+          bases.
+        </p>
+
+        <br />
+
+        <p>
+          To find the transformation matrix, recall that we first need to choose
+          a basis for \(\mathbb R^4\), the domain, and a basis for \(\mathbb
+          R^3\), the codomain. Let the basis for \(\mathbb R^4\) be \(\mathbf B'
+          = (\mathbf v_1,\mathbf v_2,\mathbf v_3,\mathbf v_4')\) and for
+          \(\mathbb R^3\) be \(\mathbf C = (\mathbf w_1,\mathbf w_2,\mathbf
+          w_3)\).
+        </p>
+
+        <p>
+          Let the basis vectors be \[ \mathbf v_1 = \begin{pmatrix} 1\\1\\0\\0
+          \end{pmatrix}, \quad \mathbf v_2 = \begin{pmatrix} 0\\1\\1\\0
+          \end{pmatrix}, \quad \mathbf v_3 = \begin{pmatrix} 0\\0\\1\\1
+          \end{pmatrix}, \quad \mathbf v_4' = \begin{pmatrix} 0\\0\\0\\1
+          \end{pmatrix}. \] So, \[ \mathbf B' = \left\{ (1,1,0,0), (0,1,1,0),
+          (0,0,1,1), (0,0,0,1) \right\}. \] These vectors form a basis since the
+          determinant of the matrix having them as columns is nonzero: \[ \det
+          \begin{pmatrix} 1&0&0&0\\ 1&1&0&0\\ 0&1&1&0\\ 0&0&1&1 \end{pmatrix}
+          =1. \]
+        </p>
+
+        <p>
+          And for \(\mathbb R^3\), let the basis be \[ \mathbf C = \left\{
+          (1,1,0), (0,1,1), (1,1,1) \right\}. \] These vectors also form a basis
+          since \[ \det \begin{pmatrix} 1&0&1\\ 1&1&1\\ 0&1&1 \end{pmatrix} =1.
+          \]
+        </p>
+
+        <p>
+          Now, if we apply our transformation to the basis \(\mathbf B'\), we
+          get: \[ T(\mathbf v_1) = \begin{pmatrix} 3\\3\\1 \end{pmatrix}, \quad
+          T(\mathbf v_2) = \begin{pmatrix} 2\\-1\\2 \end{pmatrix}, \quad
+          T(\mathbf v_3) = \begin{pmatrix} -1\\-1\\5 \end{pmatrix}, \quad
+          T(\mathbf v_4') = \begin{pmatrix} -1\\0\\4 \end{pmatrix}. \]
+          Expressing these vectors in terms of the basis \(\mathbf C\), we get:
+          \[ [T(\mathbf v_1)]_{\mathbf C} = \begin{pmatrix} 2\\0\\1
+          \end{pmatrix}, \quad [T(\mathbf v_2)]_{\mathbf C} = \begin{pmatrix}
+          -3\\-3\\5 \end{pmatrix}, \] \[ [T(\mathbf v_3)]_{\mathbf C} =
+          \begin{pmatrix} -6\\0\\5 \end{pmatrix}, \quad [T(\mathbf
+          v_4')]_{\mathbf C} = \begin{pmatrix} -4\\1\\3 \end{pmatrix}. \] Here
+          \([T(\mathbf v_i)]_{\mathbf C}\) means the coordinate vector of
+          \(T(\mathbf v_i)\) with respect to the basis \(\mathbf C\). This is
+          just to familiarize you with the notation you might see in some
+          places.
+        </p>
+
+        <p>
+          Now, if we write the equation which we showed before: \[ T(\mathbf
+          v_i) = a_{1i}\mathbf w_1 + a_{2i}\mathbf w_2 + \dots + a_{mi}\mathbf
+          w_m \] and apply this to all the basis vectors \(\mathbf v_i\), we
+          get: \[ T(\mathbf v_1) = a_{11}\mathbf w_1 + a_{21}\mathbf w_2 +
+          a_{31}\mathbf w_3 \] \[ \Rightarrow \begin{pmatrix} 3\\3\\1
+          \end{pmatrix} = a_{11} \begin{pmatrix} 1\\1\\0 \end{pmatrix} + a_{21}
+          \begin{pmatrix} 0\\1\\1 \end{pmatrix} + a_{31} \begin{pmatrix} 1\\1\\1
+          \end{pmatrix} \] \[ \Rightarrow \begin{pmatrix} 3\\3\\1 \end{pmatrix}
+          = \begin{pmatrix} a_{11}+a_{31}\\ a_{11}+a_{21}+a_{31}\\ a_{21}+a_{31}
+          \end{pmatrix} \] This is just a system of linear equations. If we
+          solve them, we get: \[ a_{11}=2,\quad a_{21}=0,\quad a_{31}=1. \]
+          Doing a similar thing for all the other basis vectors, we get: \[
+          \begin{aligned} a_{11} &= 2 & a_{21} &= 0 & a_{31} &= 1\\ a_{12} &= -3
+          & a_{22} &= -3 & a_{32} &= 5\\ a_{13} &= -6 & a_{23} &= 0 & a_{33} &=
+          5\\ a_{14} &= -4 & a_{24} &= 1 & a_{34} &= 3 \end{aligned} \] Now, if
+          we put them in the matrix, we will get our transformation matrix
+          \(\mathcal M(T,\mathbf B',\mathbf C)\): \[ \mathcal M(T,\mathbf
+          B',\mathbf C) = \begin{pmatrix} 2 & -3 & -6 & -4\\ 0 & -3 & 0 & 1\\ 1
+          & 5 & 5 & 3 \end{pmatrix} \] Sometimes you may see it written as: \[
+          [T]_{\mathbf C}^{\mathbf B'} = \begin{pmatrix} 2 & -3 & -6 & -4\\ 0 &
+          -3 & 0 & 1\\ 1 & 5 & 5 & 3 \end{pmatrix} \] It is important to
+          highlight the bases used for the transformation matrix. Here, we have
+          seen how we may calculate a transformation matrix.
+        </p>
+
+        <p>
+          Remember, the most important part is to choose the bases first. Then
+          we do our general vector algebra, which gives us our transformation
+          matrix if we solve the systems of linear equations and put the
+          solutions in the matrix according to the indexing \(ij\).
+        </p>
+      </div>
+
+      <p>
+        In this section, we have defined and shown how we can represent a linear
+        transformation, and given you a visual understanding of the topic. But
+        there is much more we can explore from here. Remember that we are free
+        to choose the domain and codomain basis vectors with no restriction?
+        There is an advantage to this freedom of choice. You might have taken
+        this for granted, but actually, it is very helpful and often extremely
+        useful if we exploit it. It happens that there are certain bases we can
+        choose to represent a transformation using a matrix such that the
+        transformation matrix becomes much simpler and easier to work with than
+        when using other bases. Not only that, choosing a good basis can also
+        make the coordinates much easier to work with, or the geometry can
+        become clearer. In particular, when a linear transformation has enough
+        linearly independent eigenvectors to form a basis, choosing those
+        eigenvectors as a basis can make the transformation matrix especially
+        simple.
+      </p>
+
+      <p>
+        Till now in this lesson, we have not talked about
+        <strong>Eigenvectors</strong> and <strong>Eigenvalues</strong>. In the
+        next lesson, we are going to talk about
+        <strong>Eigenvectors</strong> and <strong>Eigenvalues</strong>. After
+        that, we will discuss how we can choose a
+        <strong>Good Basis</strong> for a linear transformation.
+      </p>
+    </div>
+    <div class="content_1">
+      <!-- Resources Section -->
+      <div class="resources-section">
+        <div class="resources-header">
+          <span class="resources-label">Resources</span>
+        </div>
+        <div class="resources-outer">
+          <div class="resources-grid">
+            <div class="resource-card">
+              <div class="resource-card__icon"><i class="fas fa-book"></i></div>
+              <div class="resource-card__body">
+                <span class="resource-card__type">Textbook</span>
+                <p class="resource-card__title">Linear Algebra Done Right</p>
+                <span class="resource-card__sub">Sheldon Axler — Ch. 1-2</span>
+              </div>
+            </div>
+            <div class="resource-card">
+              <div class="resource-card__icon"><i class="fas fa-book"></i></div>
+              <div class="resource-card__body">
+                <span class="resource-card__type">Textbook</span>
+                <p class="resource-card__title">
+                  Introduction to Linear Algebra, 5th edition.
+                </p>
+                <span class="resource-card__sub">Gilbert Strang — Ch.2</span>
+              </div>
+            </div>
+            <div class="resource-card">
+              <div class="resource-card__icon">
+                <i class="fas fa-video"></i>
+              </div>
+              <div class="resource-card__body">
+                <span class="resource-card__type">Video</span>
+                <p class="resource-card__title">Essence of Linear Algebra</p>
+                <span class="resource-card__sub">3Blue1Brown — YouTube</span>
+              </div>
+            </div>
+            <div class="resource-card resource-card--image">
+              <div class="resource-card__icon">
+                <i class="fas fa-image"></i>
+              </div>
+              <div class="resource-card__body">
+                <span class="resource-card__type">Image</span>
+                <p class="resource-card__title">Islamic Geometric Art</p>
+                <span class="resource-card__sub"
+                  >Pattern in Islamic Art —
+                  https://patterninislamicart.com/</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="index.js"></script>
+    <script src="/LibPhyMT_mu/Main/Chapters/Nav_Load/Nav.js"></script>
+  </body>
+</html>

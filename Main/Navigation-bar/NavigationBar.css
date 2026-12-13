@@ -1,3 +1,30 @@
+/* ============================================================
+   NavigationBar.css
+   Styles for the site-wide navigation bar (NavigationBar.html).
+   Loaded dynamically by NavigationBar.js.
+   ============================================================ */
+
+/* ─── Placeholder + reveal ───
+   #navbar-container gets an inline min-height from NavigationBar.js the
+   instant it runs (before any network request), which is what actually
+   prevents the page jumping on first load. The rule below is a second,
+   CSS-only line of defense for the rare case this stylesheet is already
+   cached/applied before that JS runs. Content fades in once both the
+   markup and this stylesheet are ready, instead of popping in unstyled. */
+#navbar-container {
+  min-height: 90px; /* keep in sync with .navbar height below */
+}
+#navbar-container > * {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+#navbar-container.navbar-container--ready > * {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  #navbar-container > * { transition: none; }
+}
+
 /* ─── Navbar ─── */
 .navbar {
   position: sticky;
@@ -5,6 +32,9 @@
   height: 90px;
   display: flex;
   align-items: center;
+  /* Solid fallback behind the video layer — keeps the bar readable even
+     if the video is slow, blocked, or its source fails to load. */
+  background: linear-gradient(135deg, #0a0c16 0%, #12162b 100%);
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
   z-index: 1000;
   /* No overflow:hidden — it would clip the dropdown */
@@ -16,6 +46,7 @@
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  pointer-events: none;
 }
 
 .VideoBackground video {
@@ -24,6 +55,11 @@
   object-fit: cover;
   opacity: 0.9;
   filter: brightness(0.6) contrast(1.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .VideoBackground video {
+    display: none;
+  }
 }
 
 /* ─── Three-column flex layout ─── */
@@ -81,6 +117,20 @@
   background: rgba(255, 255, 255, 0.16);
   color: white;
 }
+.nav-links a.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* Visible keyboard focus — nothing here had an explicit focus style
+   before, which on this dark background means the browser default can
+   be nearly invisible. */
+.nav-links a:focus-visible,
+.Logo:focus-visible,
+.menu-icon:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
 
 /* ─── Hamburger button (hidden on desktop) ─── */
 .menu-icon {
@@ -92,10 +142,14 @@
   width: 44px;
   height: 44px;
   padding: 0;
+  margin: 0;
   background: rgba(255, 255, 255, 0.1);
   border: 1.5px solid rgba(255, 255, 255, 0.25);
   border-radius: 10px;
   cursor: pointer;
+  font: inherit;
+  -webkit-appearance: none;
+  appearance: none;
   transition: background 0.2s, border-color 0.2s;
   flex-shrink: 0;
 }
@@ -160,23 +214,6 @@
 }
 .mobile-menu li:last-child { border-bottom: none; }
 
-/* Desktop */
-.nav-links a {
-  display: block;
-  text-decoration: none;
-  color: rgba(255, 255, 255, 0.92);
-  font-family: "Raleway", sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  padding: 7px 14px;
-  border-radius: 8px;
-  white-space: nowrap;
-  transition: background 0.2s, color 0.2s;
-}
-
-/* Mobile dropdown */
 .mobile-menu a {
   display: block;
   padding: 15px 28px;
@@ -195,6 +232,16 @@
   background: rgba(255, 255, 255, 0.07);
   color: white;
   padding-left: 40px;
+}
+.mobile-menu a.is-active {
+  color: white;
+  background: rgba(255, 255, 255, 0.05);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  .menu-icon .bar {
+    transition: none;
+  }
 }
 
 /* ─── Tap-outside backdrop ─── */
@@ -216,13 +263,13 @@
 }
 
 @media screen and (max-width: 900px) {
+  #navbar-container { min-height: 70px; }
   .navbar  { height: 70px; }
   .Logo img { height: 50px; }
 
   .menu-icon { display: flex; }
   .nav-right { display: none; }
 
-  /* ← add this */
   .nav-center {
     position: absolute;
     left: 50%;
@@ -235,12 +282,4 @@
 @media screen and (min-width: 901px) {
   .mobile-menu,
   .menu-backdrop { display: none !important; }
-}
-.VideoBackground video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.9;
-  filter: brightness(0.6) contrast(1.2);
-  pointer-events: none; /* ← add this */
 }

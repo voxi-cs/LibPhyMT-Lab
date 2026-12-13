@@ -1,19 +1,36 @@
-body {
+/*
+ * menu.css
+ *
+ * ⚠ Not loaded by the live site: nothing in NavigationBar.js, Nav.js, or
+ * any page's loader links to this file — the real mobile dropdown lives
+ * inline in NavigationBar.html / NavigationBar.css, and uses different
+ * markup (a plain <ul> inside #mobileMenu, no .nav-links class).
+ *
+ * This file used to style the bare `body` and `.nav-links` selectors
+ * directly. If menu.html were ever loaded on a real page, that would
+ * repaint the whole page background and fight with NavigationBar.css
+ * over `.nav-links` (the desktop link list uses that exact class).
+ * Scoped under `.menu-preview` below so it can't leak. Safe to delete
+ * this file and menu.html together if you don't need them as a
+ * standalone style reference.
+ */
+
+.menu-preview {
   background: rgb(15, 19, 34);
+  padding: 40px 0;
 }
 
-.nav-links {
+.menu-preview .nav-links {
   font-family: "Nerko One";
   font-size: 30px;
 }
 
-.nav-links li {
+.menu-preview .nav-links li {
   margin: 25px 0;
-  text-align: center;
   text-align: center;
 }
 
-.nav-links a {
+.menu-preview .nav-links a {
   text-decoration: none;
   color: rgb(0, 143, 179);
   font-weight: bold;
@@ -22,6 +39,6 @@ body {
   font-size: 25px;
 }
 
-.nav-links a:hover {
+.menu-preview .nav-links a:hover {
   color: rgb(0, 71, 88);
 }

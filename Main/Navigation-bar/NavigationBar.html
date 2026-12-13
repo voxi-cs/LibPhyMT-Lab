@@ -7,20 +7,29 @@
       href="https://fonts.googleapis.com/css2?family=Nerko+One&family=Raleway:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <!--
+      Added so opening this file directly (standalone) actually looks
+      and behaves right — it wasn't linked here before, so a direct
+      open had no styling and a dead hamburger button. Harmless when
+      this file is fetched and injected as a fragment instead: browsers
+      hoist a <link rel="stylesheet"> found here into the page it's
+      injected into and load it anyway, so it's never loaded twice.
+    -->
+    <link rel="stylesheet" href="NavigationBar.css" />
   </head>
   <body>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary">
 
-      <div class="VideoBackground">
+      <div class="VideoBackground" aria-hidden="true">
         <video
           autoplay
           loop
           muted
           playsinline
           disablePictureInPicture
-          controlsList="nodownload nofullscreen noremoteplayback"
           oncontextmenu="return false;"
+          poster="/LibPhyMT_mu/Main/Navigation-bar/LibPhyMTNavBar-poster.jpg"
         >
           <source src="/LibPhyMT_mu/Main/Navigation-bar/LibPhyMTNavBar.mp4" type="video/mp4" />
         </video>
@@ -28,7 +37,13 @@
 
       <!-- Left column: hamburger (mobile only) -->
       <div class="nav-col nav-left">
-        <button class="menu-icon" aria-label="Open navigation menu" aria-expanded="false">
+        <button
+          class="menu-icon"
+          type="button"
+          aria-controls="mobileMenu"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
           <span class="bar"></span>
           <span class="bar"></span>
           <span class="bar"></span>
@@ -55,7 +70,7 @@
     </nav>
 
     <!-- Mobile dropdown — sibling of navbar so overflow:hidden never clips it -->
-    <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
       <ul>
         <li><a href="/LibPhyMT_mu/index.html">Home</a></li>
         <li><a href="/LibPhyMT_mu/Main/Contact/index.html">Contact</a></li>
@@ -67,5 +82,14 @@
     <!-- Tap-outside-to-close backdrop -->
     <div class="menu-backdrop" id="menuBackdrop"></div>
 
+    <!--
+      Added for the same reason as the stylesheet link above: makes a
+      standalone open interactive. When this file is fetched as text
+      and injected via innerHTML instead, a <script> tag never executes
+      that way, so this is completely inert in the real, live-site case
+      — NavigationBar.js is what actually runs there, and it's already
+      the thing doing the fetching.
+    -->
+    <script src="NavigationBar.js"></script>
   </body>
 </html>

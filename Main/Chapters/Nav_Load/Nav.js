@@ -12,7 +12,7 @@
 
 (function loadNavigationBar() {
   var script = document.createElement("script");
-  script.src = "/LibPhyMT_mu/Main/Navigation-bar/NavigationBar.js";
+  script.src = "/LibPhyMT-Lab/Main/Navigation-bar/NavigationBar.js";
   document.head.appendChild(script);
 })();
 

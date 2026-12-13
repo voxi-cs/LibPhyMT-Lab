@@ -29,9 +29,9 @@
           playsinline
           disablePictureInPicture
           oncontextmenu="return false;"
-          poster="/LibPhyMT_mu/Main/Navigation-bar/LibPhyMTNavBar-poster.jpg"
+          poster="/LibPhyMT-Lab/Main/Navigation-bar/LibPhyMTNavBar-poster.jpg"
         >
-          <source src="/LibPhyMT_mu/Main/Navigation-bar/LibPhyMTNavBar.mp4" type="video/mp4" />
+          <source src="/LibPhyMT-Lab/Main/Navigation-bar/LibPhyMTNavBar.mp4" type="video/mp4" />
         </video>
       </div>
 
@@ -52,18 +52,18 @@
 
       <!-- Center column: logo -->
       <div class="nav-col nav-center">
-        <a class="Logo" href="/LibPhyMT_mu/index.html">
-          <img src="/LibPhyMT_mu/Main/Navigation-bar/LOGOS.png" alt="LibPhyMT Logo" />
+        <a class="Logo" href="/LibPhyMT-Lab/index.html">
+          <img src="/LibPhyMT-Lab/Main/Navigation-bar/LOGOS.png" alt="LibPhyMT Logo" />
         </a>
       </div>
 
       <!-- Right column: nav links (desktop) -->
       <div class="nav-col nav-right">
         <ul class="nav-links">
-          <li><a href="/LibPhyMT_mu/index.html">Home</a></li>
-          <li><a href="/LibPhyMT_mu/Main/Contact/index.html">Contact</a></li>
-          <li><a href="/LibPhyMT_mu/Main/About/index.html">About</a></li>
-          <li><a href="/LibPhyMT_mu/Main/Support/index.html">Support</a></li>
+          <li><a href="/LibPhyMT-Lab/index.html">Home</a></li>
+          <li><a href="/LibPhyMT-Lab/Main/Contact/index.html">Contact</a></li>
+          <li><a href="/LibPhyMT-Lab/Main/About/index.html">About</a></li>
+          <li><a href="/LibPhyMT-Lab/Main/Support/index.html">Support</a></li>
         </ul>
       </div>
 
@@ -72,24 +72,15 @@
     <!-- Mobile dropdown — sibling of navbar so overflow:hidden never clips it -->
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
       <ul>
-        <li><a href="/LibPhyMT_mu/index.html">Home</a></li>
-        <li><a href="/LibPhyMT_mu/Main/Contact/index.html">Contact</a></li>
-        <li><a href="/LibPhyMT_mu/Main/About/index.html">About</a></li>
-        <li><a href="/LibPhyMT_mu/Main/Support/index.html">Support</a></li>
+        <li><a href="/LibPhyMT-Lab/index.html">Home</a></li>
+        <li><a href="/LibPhyMT-Lab/Main/Contact/index.html">Contact</a></li>
+        <li><a href="/LibPhyMT-Lab/Main/About/index.html">About</a></li>
+        <li><a href="/LibPhyMT-Lab/Main/Support/index.html">Support</a></li>
       </ul>
     </div>
 
     <!-- Tap-outside-to-close backdrop -->
     <div class="menu-backdrop" id="menuBackdrop"></div>
-
-    <!--
-      Added for the same reason as the stylesheet link above: makes a
-      standalone open interactive. When this file is fetched as text
-      and injected via innerHTML instead, a <script> tag never executes
-      that way, so this is completely inert in the real, live-site case
-      — NavigationBar.js is what actually runs there, and it's already
-      the thing doing the fetching.
-    -->
     <script src="NavigationBar.js"></script>
   </body>
 </html>

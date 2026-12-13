@@ -1,27 +1,7 @@
-/*!
- * NavigationBar.js
- * Self-loading, accessible site navigation.
- *
- * On a page with <div id="navbar-container"></div>, this fetches
- * NavigationBar.html + NavigationBar.css, reserves the right amount of
- * space immediately (so the rest of the page never jumps), waits for
- * the stylesheet before revealing the markup (no flash of unstyled
- * nav), then wires up the mobile menu.
- *
- * Opened directly (NavigationBar.html standalone — no #navbar-container
- * on the page, the markup is already sitting in <body>), it just wires
- * up the mobile menu against what's already there — nothing to fetch.
- *
- * USAGE on a real page:
- *   <div id="navbar-container"></div>
- *   <script src="/LibPhyMT_mu/Main/Navigation-bar/NavigationBar.js"></script>
- * Nothing else is needed — see the note at the bottom of this file
- * about the other scripts that used to duplicate this logic.
- */
 (function () {
   "use strict";
 
-  var BASE = "/LibPhyMT_mu/Main/Navigation-bar/";
+  var BASE = "/LibPhyMT-Lab/Main/Navigation-bar/";
   var HTML_URL = BASE + "NavigationBar.html";
   var CSS_URL = BASE + "NavigationBar.css";
   var CSS_ID = "navbar-stylesheet";
@@ -178,7 +158,7 @@
     container.innerHTML =
       '<nav class="navbar" aria-label="Primary">' +
       '<div class="nav-col nav-center">' +
-      '<a class="Logo" href="/LibPhyMT_mu/index.html">Home</a>' +
+      '<a class="Logo" href="/LibPhyMT-Lab/index.html">Home</a>' +
       "</div>" +
       "</nav>";
   }
@@ -229,18 +209,3 @@
     boot();
   }
 })();
-
-/*
- * NOTE: this used to be duplicated, with small variations, across
- * several loader scripts:
- *   - Main/Chapters/Nav_Load/Nav.js (shared by the homepage + chapters)
- *   - each chapter's own LIST_CONTENT/index.js (via a relative path)
- *   - each Research & Simulations topic's Content_list/index.js
- *   - The_Structure/index.js (used on individual R&S content pages)
- * Those all raced to fetch + inject into the same #navbar-container, so
- * whichever one finished last silently won, and interactivity set up by
- * the one that "lost" was thrown away with it. All of that logic now
- * lives above. Each of those files should be reduced to just loading
- * this script once; see the updated Nav.js and the two example
- * per-page scripts shipped alongside this file.
- */

@@ -4,7 +4,7 @@
 // onload, onerror, and setTimeout all fire in the same tick.
 let menuInitialized = false;
 
-fetch("/LibPhyMT_mu/Main/Navigation-bar/NavigationBar.html")
+fetch("/LibPhyMT-Lab/Main/Navigation-bar/NavigationBar.html")
   .then(response => {
     if (!response.ok) {
       throw new Error(
@@ -19,7 +19,7 @@ fetch("/LibPhyMT_mu/Main/Navigation-bar/NavigationBar.html")
 
     const link = document.createElement("link");
     link.rel  = "stylesheet";
-    link.href = "/LibPhyMT_mu/Main/Navigation-bar/NavigationBar.css";
+    link.href = "/LibPhyMT-Lab/Main/Navigation-bar/NavigationBar.css";
 
     link.onload  = initMenu;
     link.onerror = () => {
